@@ -1,1 +1,34 @@
-$(cat /home/user/Doubao/chats/379537868290/xiaoji-music/project.yml)
+name: XiaojiMusic
+packages:
+  TDLibKit:
+    url: https://github.com/Swiftgram/TDLibKit.git
+    exactVersion: 1.5.2-tdlib-1.8.71-96f502d3
+options:
+  bundleIdPrefix: com.xiaoji
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+targets:
+  XiaojiMusic:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: TDLibKit
+        product: TDLibKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xiaoji.localmusic
+        PRODUCT_NAME: XiaojiMusic
+        INFOPLIST_FILE: Sources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: 1
+        MARKETING_VERSION: 1.5.0
+        CURRENT_PROJECT_VERSION: 15
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        ENABLE_BITCODE: NO
