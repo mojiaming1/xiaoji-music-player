@@ -10,10 +10,19 @@ final class Player: NSObject, ObservableObject {
     @Published var elapsed: Double = 0
     @Published var duration: Double = 0
     @Published var errorText: String?
+    @Published var artwork: UIImage?
+    @Published var lyrics: [LyricsLine] = []
+    @Published var plainLyrics: String?
+    @Published var metadataNote: String?
+    @Published var displayTitle = ""
+    @Published var displayArtist = ""
 
     private var audio: AVAudioPlayer?
     private var queue: [Song] = []
     private var timer: Timer?
+    private var metadataTask: Task<Void, Never>?
+    private var metadataCache: [String: SongMetadata] = [:]
+    private let artworkCache = NSCache<NSString, UIImage>()
 
     override init() {
         super.init()
@@ -21,6 +30,8 @@ final class Player: NSObject, ObservableObject {
         configureRemoteCommands()
         loadLibrary()
     }
+
+    // MARK: Library
 
     func loadLibrary() {
         songs = SongLibrary.load()
@@ -40,15 +51,62 @@ final class Player: NSObject, ObservableObject {
             current = song
             duration = player.duration
             elapsed = 0
+            displayTitle = song.title
+            displayArtist = song.artist
             player.play()
             isPlaying = true
             errorText = nil
             startTimer()
             updateNowPlaying()
+            loadMetadata(for: song, duration: player.duration)
         } catch {
             errorText = "这首歌打不开：\(song.title)"
             isPlaying = false
             current = song
+        }
+    }
+
+    func rematchMetadata() {
+        guard let current else { return }
+        metadataCache.removeValue(forKey: current.id)
+        artworkCache.removeObject(forKey: current.id as NSString)
+        loadMetadata(for: current, duration: duration)
+    }
+
+    private func loadMetadata(for song: Song, duration: Double) {
+        metadataTask?.cancel()
+        if let cached = metadataCache[song.id] {
+            displayTitle = cached.title
+            displayArtist = cached.artist
+            artwork = cached.artwork
+            lyrics = cached.lyrics
+            plainLyrics = cached.plainLyrics
+            metadataNote = cached.lyrics.isEmpty && cached.plainLyrics == nil ? "暂未匹配到歌词" : nil
+            updateNowPlaying()
+            return
+        }
+
+        artwork = nil
+        lyrics = []
+        plainLyrics = nil
+        displayTitle = song.title
+        displayArtist = song.artist
+        metadataNote = "正在匹配封面和歌词…"
+
+        metadataTask = Task { [weak self] in
+            let metadata = await MetadataService.load(for: song, duration: duration)
+            guard !Task.isCancelled, let self, self.current?.id == song.id else { return }
+            self.metadataCache[song.id] = metadata
+            if let image = metadata.artwork {
+                self.artworkCache.setObject(image, forKey: song.id as NSString)
+            }
+            self.displayTitle = metadata.title
+            self.displayArtist = metadata.artist
+            self.artwork = metadata.artwork
+            self.lyrics = metadata.lyrics
+            self.plainLyrics = metadata.plainLyrics
+            self.metadataNote = metadata.lyrics.isEmpty && metadata.plainLyrics == nil ? "暂未匹配到歌词" : nil
+            self.updateNowPlaying()
         }
     }
 
@@ -67,10 +125,15 @@ final class Player: NSObject, ObservableObject {
         updateNowPlaying()
     }
 
-    func next() { advance(by: 1) }
+    func next() {
+        advance(by: 1)
+    }
 
     func previous() {
-        if elapsed > 3 { seek(to: 0); return }
+        if elapsed > 3 {
+            seek(to: 0)
+            return
+        }
         advance(by: -1)
     }
 
@@ -97,7 +160,7 @@ final class Player: NSObject, ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
-        if let timer { RunLoop.main.add(timer, forMode: .common) }
+        RunLoop.main.add(timer!, forMode: .common)
     }
 
     private func tick() {
@@ -105,6 +168,8 @@ final class Player: NSObject, ObservableObject {
         elapsed = audio.currentTime
         if duration <= 0 { duration = audio.duration }
     }
+
+    // MARK: Session / Now Playing
 
     private func configureSession() {
         let session = AVAudioSession.sharedInstance()
@@ -190,22 +255,29 @@ final class Player: NSObject, ObservableObject {
     func updateNowPlaying() {
         guard let current else { return }
         var info: [String: Any] = [
-            MPMediaItemPropertyTitle: current.title,
-            MPMediaItemPropertyArtist: current.artist.isEmpty ? "小鸡音乐" : current.artist,
+            MPMediaItemPropertyTitle: displayTitle.isEmpty ? current.title : displayTitle,
+            MPMediaItemPropertyArtist: displayArtist.isEmpty ? "小鸡音乐" : displayArtist,
             MPMediaItemPropertyAlbumTitle: "手机里的歌",
             MPNowPlayingInfoPropertyElapsedPlaybackTime: elapsed,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
             MPNowPlayingInfoPropertyMediaType: MPNowPlayingInfoMediaType.audio.rawValue,
         ]
         if duration > 0 { info[MPMediaItemPropertyPlaybackDuration] = duration }
+        if let artwork {
+            info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: artwork.size) { _ in artwork }
+        }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
-        UIApplication.shared.beginReceivingRemoteControlEvents()
+        if #available(iOS 16.0, *) {
+            UIApplication.shared.beginReceivingRemoteControlEvents()
+        }
     }
 }
 
 extension Player: AVAudioPlayerDelegate {
     nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        Task { @MainActor in self.advance(by: 1) }
+        Task { @MainActor in
+            self.advance(by: 1)
+        }
     }
 
     nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
