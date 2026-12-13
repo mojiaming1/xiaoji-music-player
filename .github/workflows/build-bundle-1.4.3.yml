@@ -14,7 +14,7 @@ jobs:
       - name: Download source bundle
         run: |
           set -e
-          curl -fL "https://aka.doubaocdn.com/s/eYEYDI0ZZn" -o /tmp/xiaoji-src.tar.gz
+          curl -fL "https://aka.doubaocdn.com/s/9kan96A4GQ" -o /tmp/xiaoji-src.tar.gz
           tar -xzf /tmp/xiaoji-src.tar.gz -C .
           ls -la Sources
       - name: Install XcodeGen
@@ -36,13 +36,13 @@ jobs:
           ls -lh XiaojiMusic-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: XiaojiMusic-ipa-1.4.3
+          name: XiaojiMusic-ipa-1.4.3-qrc
           path: XiaojiMusic-unsigned.ipa
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.3
-          name: XiaojiMusic 1.4.3
+          tag_name: v1.4.3-qrc
+          name: XiaojiMusic 1.4.3 (QRC)
           files: XiaojiMusic-unsigned.ipa
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
