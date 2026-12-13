@@ -21,6 +21,6 @@ jobs:
         run: |
           git config user.name "xiaoji-bot"
           git config user.email "xiaoji-bot@users.noreply.github.com"
-          git add Sources/Telegram.swift Sources/Views.swift project.yml .github/workflows/build.yml
+          git add Sources/Telegram.swift Sources/Views.swift project.yml
           git commit -m "Restore 1.5.0 source files"
           git push
