@@ -1,0 +1,26 @@
+name: restore-source
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-source.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download source
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/oqdo7LZPcn" -o /tmp/xiaoji-src.tar.gz
+          tar xzf /tmp/xiaoji-src.tar.gz
+      - name: Commit restored source
+        run: |
+          git config user.name "xiaoji-bot"
+          git config user.email "xiaoji-bot@users.noreply.github.com"
+          git add Sources/Telegram.swift Sources/Views.swift project.yml .github/workflows/build.yml
+          git commit -m "Restore 1.5.0 source files"
+          git push
