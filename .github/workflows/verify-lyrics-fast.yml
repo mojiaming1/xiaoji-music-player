@@ -1,0 +1,82 @@
+name: verify-lyrics-fast
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-lyrics-fast.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore probe project
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/lVNP2800Tb" -o /tmp/lyric-probe-fast.tar.gz
+          mkdir -p probe
+          tar xzf /tmp/lyric-probe-fast.tar.gz -C probe
+          ls -la probe
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: |
+          cd probe
+          xcodegen generate
+
+      - name: Build probe app
+        run: |
+          set -o pipefail
+          cd probe
+          xcodebuild -project LyricProbe.xcodeproj \
+            -scheme LyricProbe \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Boot simulator and capture
+        run: |
+          set -e
+          APP="probe/build/Build/Products/Release-iphonesimulator/LyricProbe.app"
+          ls -la "$APP"
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone 16 Pro Max/{print $2; exit}')
+          if [ -z "$UDID" ]; then UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}'); fi
+          echo "SIM_UDID=$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          for t in 28.0 29.0 30.0 30.7; do
+            xcrun simctl terminate "$UDID" com.xiaoji.lyricprobe || true
+            SIMCTL_CHILD_LYRIC_PROBE="$t" xcrun simctl launch "$UDID" com.xiaoji.lyricprobe
+            sleep 2
+            xcrun simctl io "$UDID" screenshot "/tmp/new_${t}.png"
+            xcrun simctl terminate "$UDID" com.xiaoji.lyricprobe || true
+          done
+          SIMCTL_CHILD_LYRIC_PROBE="30.7" SIMCTL_CHILD_LYRIC_PROBE_LEGACY="1" xcrun simctl launch "$UDID" com.xiaoji.lyricprobe
+          sleep 2
+          xcrun simctl io "$UDID" screenshot "/tmp/legacy_30.7.png"
+          ls -lh /tmp/new_*.png /tmp/legacy_30.7.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lyric-probe-fast-screenshots
+          path: /tmp/new_*.png /tmp/legacy_30.7.png
+          retention-days: 14
+
+      - name: Release screenshots
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.2-probe-fast-${{ github.run_number }}
+          name: Lyric probe fast screenshots ${{ github.run_number }}
+          files: /tmp/new_*.png /tmp/legacy_30.7.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
