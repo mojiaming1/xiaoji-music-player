@@ -1,0 +1,92 @@
+name: verify-lyrics
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-lyrics.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore probe source
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/Khca9YTsNv" -o /tmp/xiaoji-probe.tar.gz
+          tar xzf /tmp/xiaoji-probe.tar.gz
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: build/SPM
+          key: spm-tdlib-1.8.71-xcode15
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build simulator app
+        run: |
+          set -o pipefail
+          mkdir -p build/SPM
+          if ! xcodebuild -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusic \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > /tmp/build.log 2>&1; then
+            tail -n 500 /tmp/build.log > build-error.txt || true
+            git config user.name "xiaoji-bot"
+            git config user.email "xiaoji-bot@users.noreply.github.com"
+            git add build-error.txt
+            git commit -m "Record lyric probe build error" || true
+            git push origin HEAD:main || true
+            tail -n 300 /tmp/build.log
+            exit 65
+          fi
+          tail -n 30 /tmp/build.log
+
+      - name: Boot simulator and capture
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphonesimulator/XiaojiMusic.app"
+          ls -la "$APP"
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone 16 Pro Max/{print $2; exit}')
+          if [ -z "$UDID" ]; then UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}'); fi
+          echo "SIM_UDID=$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          for t in 28.0 29.0 30.0 30.7; do
+            xcrun simctl terminate "$UDID" com.xiaoji.localmusic || true
+            SIMCTL_CHILD_LYRIC_PROBE="$t" xcrun simctl launch "$UDID" com.xiaoji.localmusic
+            sleep 2
+            xcrun simctl io "$UDID" screenshot "/tmp/lyric_${t}.png"
+            xcrun simctl terminate "$UDID" com.xiaoji.localmusic || true
+          done
+          ls -lh /tmp/lyric_*.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lyric-probe-screenshots
+          path: /tmp/lyric_*.png
+          retention-days: 14
+
+      - name: Release screenshots
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.2-probe-${{ github.run_number }}
+          name: Lyric probe screenshots build ${{ github.run_number }}
+          files: /tmp/lyric_*.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
