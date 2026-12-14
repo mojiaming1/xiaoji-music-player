@@ -1,0 +1,80 @@
+name: build-1.6.1
+on:
+  push:
+    paths:
+      - '.github/workflows/build-1.6.1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore 1.6.1 source
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/EoupWTtyLz" -o /tmp/xiaoji-src.tar.gz
+          tar xzf /tmp/xiaoji-src.tar.gz
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: build/SPM
+          key: spm-tdlib-1.8.71-xcode15
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build
+        run: |
+          set -o pipefail
+          mkdir -p build/SPM
+          if ! xcodebuild -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusic \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > /tmp/build.log 2>&1; then
+            tail -n 500 /tmp/build.log > build-error.txt || true
+            git config user.name "xiaoji-bot"
+            git config user.email "xiaoji-bot@users.noreply.github.com"
+            git add build-error.txt
+            git commit -m "Record 1.6.1 build error" || true
+            git push origin HEAD:main || true
+            tail -n 300 /tmp/build.log
+            exit 65
+          fi
+          tail -n 40 /tmp/build.log
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphoneos/XiaojiMusic.app"
+          ls -la "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr XiaojiMusic-1.6.1-unsigned.ipa Payload
+          ls -lh XiaojiMusic-1.6.1-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XiaojiMusic-1.6.1-ipa
+          path: XiaojiMusic-1.6.1-unsigned.ipa
+          retention-days: 14
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.1-${{ github.run_number }}
+          name: XiaojiMusic 1.6.1 lyric offset + repeat fix build ${{ github.run_number }}
+          files: XiaojiMusic-1.6.1-unsigned.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
