@@ -16,7 +16,7 @@ jobs:
       - name: Restore 1.7.1 source
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/fpUVvcYnPc" -o /tmp/xiaoji-src.zip
+            "https://aka.doubaocdn.com/s/277jR3yJOG" -o /tmp/xiaoji-src.zip
           unzip -q -o /tmp/xiaoji-src.zip -d .
           ls Sources Tests
 
@@ -24,7 +24,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: build/SPM
-          key: spm-tdlib-1.8.71-xcode15
+          key: spm-tdlib-1.8.71-xcode15-v2
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -45,7 +45,7 @@ jobs:
             -clonedSourcePackagesDirPath build/SPM \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             > /tmp/test.log 2>&1; then
-            tail -n 120 /tmp/test.log > test-error.txt || true
+            tail -n 160 /tmp/test.log > test-error.txt || true
             git config user.name "xiaoji-bot"
             git config user.email "xiaoji-bot@users.noreply.github.com"
             git add -f test-error.txt
@@ -54,7 +54,7 @@ jobs:
             tail -n 60 /tmp/test.log
             exit 66
           fi
-          grep -E "Test Suite|Executed|passed|failed" /tmp/test.log | tail -n 20
+          grep -E "Test Suite|Test Case.*passed|Executed" /tmp/test.log | tail -n 30
 
       - name: Build app
         run: |
