@@ -1,0 +1,82 @@
+name: verify-sync-fullsong
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-sync-fullsong.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch probe project
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/NWdgtMCVtp" -o /tmp/probe.tar.gz
+          mkdir -p probe && tar xzf /tmp/probe.tar.gz -C probe
+          ls -la probe
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build
+        run: |
+          set -o pipefail
+          cd probe
+          xcodegen generate
+          xcodebuild -project AudioProbe.xcodeproj -scheme AudioProbe \
+            -sdk iphonesimulator -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 25
+
+      - name: Capture samples across the whole song
+        run: |
+          set -ex
+          APP="probe/build/Build/Products/Release-iphonesimulator/AudioProbe.app"
+          mkdir -p screenshots
+          UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone 16 Pro Max/{print $2; exit}')
+          [ -z "$UDID" ] && UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}')
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          while read -r SEEK STOP TAG; do
+            [ -z "$TAG" ] && continue
+            xcrun simctl terminate "$UDID" com.xiaoji.audioprobe || true
+            SIMCTL_CHILD_SEEK="$SEEK" SIMCTL_CHILD_STOP_AT="$STOP" xcrun simctl launch "$UDID" com.xiaoji.audioprobe
+            sleep 7
+            xcrun simctl io "$UDID" screenshot "screenshots/${TAG}.png"
+          done <<'LIST'
+26.01 28.31 l01_27.06
+39.22 41.52 l04_40.27
+55.69 57.98 l08_56.73
+72.17 74.47 l12_73.22
+90.28 92.58 l17_94.01
+106.56 108.86 l20_107.61
+154.24 156.54 l26_155.29
+177.59 179.89 l36_178.63
+198.02 200.32 l37_199.07
+213.41 215.71 l38_214.46
+221.90 224.20 l41_222.95
+237.19 239.49 l44_238.24
+LIST
+          ls -lh screenshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fullsong-sync
+          path: screenshots/*.png
+          retention-days: 14
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.3-fullsong-${{ github.run_number }}
+          name: Full song sync ${{ github.run_number }}
+          files: screenshots/*.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
