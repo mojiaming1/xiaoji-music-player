@@ -1,0 +1,82 @@
+name: verify-audio-sync
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-audio-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore probe project and audio
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/YL9h6U8KfN" -o /tmp/probe.tar.gz
+          mkdir -p probe
+          tar xzf /tmp/probe.tar.gz -C probe
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/RVuvGFW25c" -o /tmp/clip11.m4a
+          ls -la probe /tmp/clip11.m4a
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: |
+          cd probe
+          xcodegen generate
+
+      - name: Build probe app
+        run: |
+          set -o pipefail
+          cd probe
+          xcodebuild -project AudioProbe.xcodeproj \
+            -scheme AudioProbe \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Embed audio and capture frozen frames
+        run: |
+          set -ex
+          APP="probe/build/Build/Products/Release-iphonesimulator/AudioProbe.app"
+          cp /tmp/clip11.m4a "$APP/clip.m4a"
+          ls -la "$APP" | head -20
+          mkdir -p screenshots
+          UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone 16 Pro Max/{print $2; exit}')
+          if [ -z "$UDID" ]; then UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}'); fi
+          echo "SIM_UDID=$UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          for t in 5.10 5.60 6.70 8.60 9.20 13.80; do
+            xcrun simctl terminate "$UDID" com.xiaoji.audioprobe || true
+            SIMCTL_CHILD_STOP_AT="$t" xcrun simctl launch "$UDID" com.xiaoji.audioprobe
+            sleep 9
+            xcrun simctl io "$UDID" screenshot "screenshots/sync_${t}.png"
+            test -f "screenshots/sync_${t}.png"
+          done
+          ls -lh screenshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-sync-screenshots
+          path: screenshots/*.png
+          retention-days: 14
+
+      - name: Release screenshots
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.6.2-audiosync-${{ github.run_number }}
+          name: Audio sync probe ${{ github.run_number }}
+          files: screenshots/*.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
