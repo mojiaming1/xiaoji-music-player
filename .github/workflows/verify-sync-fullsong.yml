@@ -17,8 +17,8 @@ jobs:
         continue-on-error: true
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/VOJrHt5DOM" -o /tmp/probe.tar.gz
-          mkdir -p probe && tar xzf /tmp/probe.tar.gz -C probe
+            "https://aka.doubaocdn.com/s/ABtuWfuNeN" -o /tmp/probe.zip
+          mkdir -p probe && unzip -q -o /tmp/probe.zip -d probe
           ls -la probe > probe-log.txt 2>&1
 
       - name: Install XcodeGen
@@ -57,18 +57,18 @@ jobs:
             sleep 7
             xcrun simctl io "$UDID" screenshot "screenshots/${TAG}.png" 2>> probe-log.txt || true
           done <<'LIST'
-          25.65 28.00 l01
-          38.86 41.21 l04
-          55.33 57.68 l08
-          71.81 74.16 l12
-          89.92 92.27 l16
-          106.20 108.55 l20
-          153.88 156.23 l25
-          177.22 179.57 l30
-          197.66 200.01 l34
-          213.05 215.40 l38
-          221.54 223.89 l41
-          236.83 239.18 l44
+          25.69 28.04 l01
+          38.90 41.25 l04
+          55.36 57.71 l08
+          71.85 74.20 l12
+          89.96 92.31 l16
+          106.24 108.59 l20
+          153.92 156.27 l25
+          177.26 179.61 l30
+          197.70 200.05 l34
+          213.09 215.44 l38
+          221.58 223.93 l41
+          236.87 239.22 l44
           LIST
           ls -la screenshots >> probe-log.txt
 
@@ -91,7 +91,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         if: always()
         with:
-          tag_name: v1.6.4-fullsong-${{ github.run_number }}
+          tag_name: v1.6.5-fullsong-${{ github.run_number }}
           name: Full song sync ${{ github.run_number }}
           files: |
             screenshots/*.png
