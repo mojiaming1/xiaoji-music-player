@@ -16,7 +16,7 @@ jobs:
       - name: Restore 1.6.3 source
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/WI6L2IeyYB" -o /tmp/xiaoji-src.tar.gz
+            "https://aka.doubaocdn.com/s/cgWTDHPitZ" -o /tmp/xiaoji-src.tar.gz
           tar xzf /tmp/xiaoji-src.tar.gz
 
       - name: Cache SwiftPM
