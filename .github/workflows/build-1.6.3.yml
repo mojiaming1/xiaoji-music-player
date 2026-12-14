@@ -16,7 +16,7 @@ jobs:
       - name: Restore 1.6.3 source
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/cgWTDHPitZ" -o /tmp/xiaoji-src.tar.gz
+            "https://aka.doubaocdn.com/s/g1XA7XWmG6" -o /tmp/xiaoji-src.tar.gz
           tar xzf /tmp/xiaoji-src.tar.gz
 
       - name: Cache SwiftPM
@@ -46,7 +46,7 @@ jobs:
             tail -n 500 /tmp/build.log > build-error.txt || true
             git config user.name "xiaoji-bot"
             git config user.email "xiaoji-bot@users.noreply.github.com"
-            git add build-error.txt
+            git add -f build-error.txt
             git commit -m "Record 1.6.3 build error" || true
             git push origin HEAD:main || true
             tail -n 300 /tmp/build.log
