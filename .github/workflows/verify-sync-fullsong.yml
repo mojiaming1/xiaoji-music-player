@@ -17,7 +17,7 @@ jobs:
         continue-on-error: true
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/NWdgtMCVtp" -o /tmp/probe.tar.gz
+            "https://aka.doubaocdn.com/s/VOJrHt5DOM" -o /tmp/probe.tar.gz
           mkdir -p probe && tar xzf /tmp/probe.tar.gz -C probe
           ls -la probe > probe-log.txt 2>&1
 
@@ -57,18 +57,18 @@ jobs:
             sleep 7
             xcrun simctl io "$UDID" screenshot "screenshots/${TAG}.png" 2>> probe-log.txt || true
           done <<'LIST'
-          26.01 28.31 l01
-          39.22 41.52 l04
-          55.69 57.98 l08
-          72.17 74.47 l12
-          90.28 92.58 l17
-          106.56 108.86 l20
-          154.24 156.54 l26
-          177.59 179.89 l36
-          198.02 200.32 l37
-          213.41 215.71 l38
-          221.90 224.20 l41
-          237.19 239.49 l44
+          25.65 28.00 l01
+          38.86 41.21 l04
+          55.33 57.68 l08
+          71.81 74.16 l12
+          89.92 92.27 l16
+          106.20 108.55 l20
+          153.88 156.23 l25
+          177.22 179.57 l30
+          197.66 200.01 l34
+          213.05 215.40 l38
+          221.54 223.89 l41
+          236.83 239.18 l44
           LIST
           ls -la screenshots >> probe-log.txt
 
@@ -91,7 +91,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         if: always()
         with:
-          tag_name: v1.6.3-fullsong-${{ github.run_number }}
+          tag_name: v1.6.4-fullsong-${{ github.run_number }}
           name: Full song sync ${{ github.run_number }}
           files: |
             screenshots/*.png
