@@ -44,9 +44,10 @@ jobs:
 
       - name: Boot simulator and capture
         run: |
-          set -e
+          set -ex
           APP="probe/build/Build/Products/Release-iphonesimulator/LyricProbe.app"
           ls -la "$APP"
+          mkdir -p screenshots
           xcrun simctl list devices available
           UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone 16 Pro Max/{print $2; exit}')
           if [ -z "$UDID" ]; then UDID=$(xcrun simctl list devices available | awk -F'[()]' '/iPhone/{print $2; exit}'); fi
@@ -54,22 +55,24 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
+          xcrun simctl get_app_container "$UDID" com.xiaoji.lyricprobe app
           for t in 28.0 29.0 30.0 30.7; do
             xcrun simctl terminate "$UDID" com.xiaoji.lyricprobe || true
             SIMCTL_CHILD_LYRIC_PROBE="$t" xcrun simctl launch "$UDID" com.xiaoji.lyricprobe
             sleep 2
-            xcrun simctl io "$UDID" screenshot "/tmp/new_${t}.png"
-            xcrun simctl terminate "$UDID" com.xiaoji.lyricprobe || true
+            xcrun simctl io "$UDID" screenshot "screenshots/new_${t}.png"
+            test -f "screenshots/new_${t}.png"
           done
           SIMCTL_CHILD_LYRIC_PROBE="30.7" SIMCTL_CHILD_LYRIC_PROBE_LEGACY="1" xcrun simctl launch "$UDID" com.xiaoji.lyricprobe
           sleep 2
-          xcrun simctl io "$UDID" screenshot "/tmp/legacy_30.7.png"
-          ls -lh /tmp/new_*.png /tmp/legacy_30.7.png
+          xcrun simctl io "$UDID" screenshot "screenshots/legacy_30.7.png"
+          test -f "screenshots/legacy_30.7.png"
+          ls -lh screenshots
 
       - uses: actions/upload-artifact@v4
         with:
           name: lyric-probe-fast-screenshots
-          path: /tmp/new_*.png /tmp/legacy_30.7.png
+          path: screenshots/*.png
           retention-days: 14
 
       - name: Release screenshots
@@ -77,6 +80,6 @@ jobs:
         with:
           tag_name: v1.6.2-probe-fast-${{ github.run_number }}
           name: Lyric probe fast screenshots ${{ github.run_number }}
-          files: /tmp/new_*.png /tmp/legacy_30.7.png
+          files: screenshots/*.png
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
