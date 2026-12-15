@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/build-1.8.2.yml'
+      - 'src-1.8.2.txt'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,8 +16,10 @@ jobs:
 
       - name: Restore source
         run: |
+          SRC=$(tr -d ' \r\n' < src-1.8.2.txt)
+          echo "source: $SRC"
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/Ui3UmgOdhQ" -o /tmp/xiaoji-src.zip
+            "$SRC" -o /tmp/xiaoji-src.zip
           unzip -q -o /tmp/xiaoji-src.zip -d .
           ls Sources Tests
 
