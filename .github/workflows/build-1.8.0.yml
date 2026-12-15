@@ -36,11 +36,13 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/SPM
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for rt in d.values() for x in rt if x["name"].startswith("iPhone")))')
+          echo "simulator: $UDID"
           if ! xcodebuild test \
             -project XiaojiMusic.xcodeproj \
             -scheme XiaojiMusicTests \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' \
+            -destination "platform=iOS Simulator,id=$UDID" \
             -derivedDataPath build-tests \
             -clonedSourcePackagesDirPath build/SPM \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
