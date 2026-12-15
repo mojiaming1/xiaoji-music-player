@@ -1,200 +1,28 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project XiaojiMusic.xcodeproj -scheme XiaojiMusicTests -sdk iphonesimulator -destination "platform=iOS Simulator,name=iPhone 16 Pro Max" -derivedDataPath build-tests -clonedSourcePackagesDirPath build/SPM CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
 
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetAuthenticationEmailAddress.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphonesimulator18.5
 
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetAuthenticationPhoneNumber.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetAuthenticationPremiumPurchaseTransaction.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetAutoDownloadSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetAutosaveSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBio.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBirthdate.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotInfoDescription.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotInfoShortDescription.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotName.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotProfilePhoto.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBotUpdatesStatus.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAccountBio.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAccountGiftSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAccountName.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAccountProfilePhoto.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAccountUsername.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessAwayMessageSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessConnectedBot.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/checkouts/TDLibKit/Sources/TDLibKit/Generated/Models/SetBusinessGreetingMessageSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    
-
-SwiftDriverJobDiscovery normal arm64 Compiling GetChatStoryAlbums.swift, GetChatStoryInteractions.swift, GetChats.swift, GetChatsForChatFolderInviteLink.swift, GetChatsToPostStories.swift, GetChatsToSendStories.swift, GetCloseFriends.swift, GetCollectibleItemInfo.swift, GetCommands.swift, GetCommunityAddChatRequests.swift, GetCommunityFullInfo.swift, GetCommunityMemberChats.swift, GetConnectedAffiliateProgram.swift, GetConnectedAffiliatePrograms.swift, GetConnectedWebsites.swift, GetContacts.swift, GetCountries.swift, GetCountry.swift, GetCountryCode.swift, GetCountryFlagEmoji.swift, GetCreatedPublicChats.swift, GetCurrencyExchangeRates.swift, GetCurrentState.swift, GetCurrentWeather.swift, GetCustomEmojiReactionAnimations.swift (in target 'TDLibKit' from project 'TDLibKit')
-
-SwiftDriverJobDiscovery normal arm64 Compiling SetAlarm.swift, SetApplicationVerificationToken.swift, SetArchiveChatListSettings.swift, SetAuthenticationEmailAddress.swift, SetAuthenticationPhoneNumber.swift, SetAuthenticationPremiumPurchaseTransaction.swift, SetAutoDownloadSettings.swift, SetAutosaveSettings.swift, SetBio.swift, SetBirthdate.swift, SetBotInfoDescription.swift, SetBotInfoShortDescription.swift, SetBotName.swift, SetBotProfilePhoto.swift, SetBotSettings.swift, SetBotUpdatesStatus.swift, SetBusinessAccountBio.swift, SetBusinessAccountGiftSettings.swift, SetBusinessAccountName.swift, SetBusinessAccountProfilePhoto.swift, SetBusinessAccountUsername.swift, SetBusinessAwayMessageSettings.swift, SetBusinessConnectedBot.swift, SetBusinessGreetingMessageSettings.swift (in target 'TDLibKit' from project 'TDLibKit')
-
-SwiftDriver XiaojiMusic normal arm64 com.apple.xcode.tools.swift.compiler (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name XiaojiMusic -Onone -enforce-exclusivity\=checked @/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-generated-files.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-own-target-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic-c457e8a3de1d80f8d446e0797e7de5b8-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-project-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic-Swift.h -working-directory /Users/runner/work/xiaoji-music-player/xiaoji-music-player -experimental-emit-module-separately -disable-cmo
-
-SwiftEmitModule normal arm64 Emitting\ module\ for\ XiaojiMusic (in target 'XiaojiMusic' from project 'XiaojiMusic')
-EmitSwiftModule normal arm64 (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 Compiling\ Library.swift,\ LyricProbe.swift,\ LyricSync.swift,\ Metadata.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Library.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricProbe.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricSync.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Metadata.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Library.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricProbe.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricSync.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Metadata.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftDriverJobDiscovery normal arm64 Compiling LoadDirectMessagesChatTopics.swift, LoadGroupCallParticipants.swift, LoadQuickReplyShortcutMessages.swift, LoadQuickReplyShortcuts.swift, LoadSavedMessagesTopics.swift, LoadTonWalletGaslessTransfersInfo.swift, LoadTonWalletState.swift, LocalFile.swift, LocalizationTargetInfo.swift, Location.swift, LocationAddress.swift, LogOut.swift, LogStream.swift, LogTags.swift, LogVerbosityLevel.swift, LoginUrlInfo.swift, MainWebApp.swift, MarkChecklistTasksAsDone.swift, MaskPoint.swift, MaskPosition.swift, Message.swift, MessageAutoDeleteTime.swift, MessageCalendar.swift, MessageCalendarDay.swift, MessageContent.swift (in target 'TDLibKit' from project 'TDLibKit')
-
-SwiftCompile normal arm64 Compiling\ Player.swift,\ RemotePlayback.swift,\ Telegram.swift,\ Views.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Player.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Telegram.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Views.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Player.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-/Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Player.swift:403:27: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode
-                guard let self, self.current?.id == songID else { return }
-                          ^
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-/Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift:66:78: error: cannot convert value of type 'Int' to expected argument type 'Int64'
-                                                               length: piece.count)
-                                                                             ^
-                                                                       Int64(     )
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Telegram.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-/Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Telegram.swift:195:13: warning: result of 'try?' is unused
-            try? await client.loadChats(chatList: .chatListMain, limit: 100)
-            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Views.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-Failed frontend command:
-/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/App.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Artwork.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/AudioEngine.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Favorites.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/FoliaUI.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Library.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricProbe.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/LyricSync.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Metadata.swift -primary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Player.swift -primary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift -primary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Telegram.swift -primary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Views.swift -supplementary-output-file-map /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/supplementaryOutputs-167 -target arm64-apple-ios16.0-simulator -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -I /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -no-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex -profile-generate -profile-coverage-mapping -swift-version 5 -enforce-exclusivity\=checked -Onone -D DEBUG -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player -resource-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/xiaoji-music-player/xiaoji-music-player -Xcc -ivfsstatcache -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-generated-files.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-own-target-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic-c457e8a3de1d80f8d446e0797e7de5b8-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-project-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources -Xcc -DDEBUG\=1 -module-name XiaojiMusic -frontend-parseable-output -disable-clang-spi -target-sdk-version 18.5 -target-sdk-name iphonesimulator18.5 -external-plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins\#/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/local/lib/swift/host/plugins\#/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Player.o -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/RemotePlayback.o -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Telegram.o -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Views.o -index-unit-output-path /XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Player.o -index-unit-output-path /XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/RemotePlayback.o -index-unit-output-path /XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Telegram.o -index-unit-output-path /XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/Views.o -index-store-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Index.noindex/DataStore -index-system-modules
-SwiftDriverJobDiscovery normal arm64 Compiling InputStoryAreaType.swift, InputStoryAreas.swift, InputStoryContent.swift, InputSuggestedPostInfo.swift, InputTextQuote.swift, InputThumbnail.swift, InputTonWalletCardSticker.swift, InputVideo.swift, InputVideoNote.swift, InputVoiceNote.swift, InternalLinkType.swift, InviteGroupCallParticipant.swift, InviteGroupCallParticipantResult.swift, InviteGroupCallParticipants.swift, InviteLinkChatType.swift, InviteUsersToBot.swift, InviteVideoChatParticipants.swift, Invoice.swift, IsLoginEmailAddressRequired.swift, IsProfileAudio.swift, JoinChat.swift, JoinChatByInviteLink.swift, JoinGroupCall.swift, JoinLiveStory.swift, JoinVideoChat.swift (in target 'TDLibKit' from project 'TDLibKit')
-
-SwiftCompile normal arm64 Compiling\ App.swift,\ Artwork.swift,\ AudioEngine.swift,\ Favorites.swift,\ FoliaUI.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/App.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Artwork.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/AudioEngine.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Favorites.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/FoliaUI.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/App.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Artwork.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/AudioEngine.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Favorites.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/FoliaUI.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    
-
-SwiftDriverJobDiscovery normal arm64 Emitting module for XiaojiMusic (in target 'XiaojiMusic' from project 'XiaojiMusic')
-
-SwiftDriver\ Compilation\ Requirements XiaojiMusic normal arm64 com.apple.xcode.tools.swift.compiler (in target 'XiaojiMusic' from project 'XiaojiMusic')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name XiaojiMusic -Onone -enforce-exclusivity\=checked @/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-generated-files.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-own-target-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic-c457e8a3de1d80f8d446e0797e7de5b8-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-project-headers.hmap -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic-Swift.h -working-directory /Users/runner/work/xiaoji-music-player/xiaoji-music-player -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling App.swift, Artwork.swift, AudioEngine.swift, Favorites.swift, FoliaUI.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-
-SwiftDriver\ Compilation TDLibKit normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TDLibKit' from project 'TDLibKit')
-    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj
-    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name TDLibKit -Onone -enforce-exclusivity\=checked @/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/Objects-normal/arm64/TDLibKit.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios12.0-simulator -g -module-cache-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -suppress-warnings -index-store-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/Objects-normal/arm64/TDLibKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/Objects-normal/arm64/TDLibKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/Objects-normal/arm64/TDLibKit_const_extract_protocols.json -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/TDLibKit.build/Debug-iphonesimulator/TDLibKit.build/Objects-normal/arm64/TDLibKit-Swift.h -working-directory /Users/runner/work/xiaoji-music-player/xiaoji-music-player/XiaojiMusic.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling Library.swift, LyricProbe.swift, LyricSync.swift, Metadata.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
+Resolve Package Graph
 
 
-Test session results, code coverage, and logs:
-	/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Logs/Test/Test-XiaojiMusicTests-2026.12.15_01-19-34-+0000.xcresult
+Resolved source packages:
+  TDLibKit: https://github.com/Swiftgram/TDLibKit.git @ 1.5.2-tdlib-1.8.71-96f502d3
+  TDLibFramework: https://github.com/Swiftgram/TDLibFramework @ 1.8.71-96f502d3
 
-Testing failed:
-	Cannot convert value of type 'Int' to expected argument type 'Int64'
-	Testing cancelled because the build failed.
+2026-12-15 01:24:35.774 xcodebuild[1387:7035] Writing error result bundle to /var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/ResultBundle_2026-15-12_01-24-0035.xcresult
+xcodebuild: error: Unable to find a device matching the provided destination specifier:
+		{ platform:iOS Simulator, OS:latest, name:iPhone 16 Pro Max }
 
-** TEST FAILED **
+	The requested device could not be found because no available devices matched the request.
 
-
-The following build commands failed:
-	SwiftCompile normal arm64 /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-	SwiftCompile normal arm64 Compiling\ Player.swift,\ RemotePlayback.swift,\ Telegram.swift,\ Views.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Player.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/RemotePlayback.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Telegram.swift /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Views.swift (in target 'XiaojiMusic' from project 'XiaojiMusic')
-	Testing project XiaojiMusic with scheme XiaojiMusicTests
-(3 failures)
+	Available destinations for the "XiaojiMusicTests" scheme:
+		{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:7919c165bb1346d0eed8ec40634d33044b7e3c75, name:My Mac }
+		{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:7919c165bb1346d0eed8ec40634d33044b7e3c75, name:My Mac }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:macOS, variant:Mac Catalyst, name:Any Mac }
