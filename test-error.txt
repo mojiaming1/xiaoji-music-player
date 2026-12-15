@@ -1,14 +1,78 @@
+
+Copy /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks
+
+Copy /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks
+
+Copy /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks
+
+Copy /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/TDLibFramework.framework /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/artifacts/tdlibframework/TDLibFramework/TDLibFramework.xcframework/ios-arm64_x86_64-simulator/TDLibFramework.framework (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build/SPM/artifacts/tdlibframework/TDLibFramework/TDLibFramework.xcframework/ios-arm64_x86_64-simulator/TDLibFramework.framework /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks
+note: Injecting stub binary into codeless framework (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null -target arm64-apple-ios12.0-simulator -o /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/swbuild.tmp.WCA4ZTV2/Data.noindex/arm64-apple.o
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -dynamiclib -Xlinker -adhoc_codesign -target arm64-apple-ios12.0-simulator -o /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/swbuild.tmp.WCA4ZTV2/Data.noindex/arm64-apple /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/swbuild.tmp.WCA4ZTV2/Data.noindex/arm64-apple.o
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create -output /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/TDLibFramework.framework/TDLibFramework /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/swbuild.tmp.WCA4ZTV2/Data.noindex/arm64-apple
+
+ProcessInfoPlistFile /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Info.plist /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Info.plist (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-infoPlistUtility /Users/runner/work/xiaoji-music-player/xiaoji-music-player/Sources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks/TDLibFramework.framework -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Info.plist
+
+ConstructStubExecutorLinkFileList /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-ExecutorLinkFileList-normal-arm64.txt (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    construct-stub-executor-link-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'XiaojiMusic' from project 'XiaojiMusic')
+
+Ld /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic normal (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic.debug.dylib -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic
+
+ExtractAppIntentsMetadata (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name XiaojiMusic --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.xiaoji.localmusic --output /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic --dependency-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic_dependency_info.dat --stringsdata-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.SwiftFileList --metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/Objects-normal/arm64/XiaojiMusic.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-15 00:24:27.903 appintentsmetadataprocessor[4928:19582] Starting appintentsmetadataprocessor export
+2026-12-15 00:24:27.907 appintentsmetadataprocessor[4928:19582] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic.debug.dylib --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/SystemExtensions --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Extensions --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/CoreTelephony.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/CoreLocation.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/AVFoundation.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/CFNetwork.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/Security.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/SystemConfiguration.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/AudioToolbox.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/CoreGraphics.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/MobileCoreServices.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/ImageIO.framework --scan-folder /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/System/Library/Frameworks/CoreMedia.framework --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'XiaojiMusic' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Info.plist --temp-dir-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/ssu --bundle-id com.xiaoji.localmusic --product-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app --extracted-metadata-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/Metadata.appintents --metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusic.build/XiaojiMusic.DependencyMetadataFileList --archive-ssu-assets
+2026-12-15 00:24:27.974 appintentsnltrainingprocessor[4934:19594] Parsing options for appintentsnltrainingprocessor
+2026-12-15 00:24:27.978 appintentsnltrainingprocessor[4934:19594] No AppShortcuts found - Skipping.
+
+Ld /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/XiaojiMusicTests normal (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests.LinkFileList -Xlinker -rpath -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic -Xlinker -object_path_lto -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests.swiftmodule -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -lc++ -lz -framework XCTest -lXCTestSwiftSupport /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/XiaojiMusic.debug.dylib -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/XiaojiMusicTests
+
+ProcessInfoPlistFile /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Info.plist /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/empty-XiaojiMusicTests.plist (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-infoPlistUtility /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/empty-XiaojiMusicTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Info.plist
+
 ExtractAppIntentsMetadata (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
     cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name XiaojiMusicTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.xiaoji.localmusic.tests --output /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/XiaojiMusicTests --dependency-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests_dependency_info.dat --stringsdata-file /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests.SwiftFileList --metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/XiaojiMusicTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/XiaojiMusicTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/Objects-normal/arm64/XiaojiMusicTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-12-14 14:46:48.474 appintentsmetadataprocessor[5564:21179] Starting appintentsmetadataprocessor export
-2026-12-14 14:46:48.477 appintentsmetadataprocessor[5564:21179] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-15 00:24:29.038 appintentsmetadataprocessor[4992:19736] Starting appintentsmetadataprocessor export
+2026-12-15 00:24:29.041 appintentsmetadataprocessor[4992:19736] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
+    cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/XiaojiMusicTests --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Frameworks --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/PlugIns --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/SystemExtensions --scan-folder /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
     cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Info.plist --temp-dir-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/ssu --bundle-id com.xiaoji.localmusic.tests --product-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest --extracted-metadata-path /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Intermediates.noindex/XiaojiMusic.build/Debug-iphonesimulator/XiaojiMusicTests.build/XiaojiMusicTests.DependencyMetadataFileList --archive-ssu-assets
-2026-12-14 14:46:48.507 appintentsnltrainingprocessor[5565:21180] Parsing options for appintentsnltrainingprocessor
-2026-12-14 14:46:48.508 appintentsnltrainingprocessor[5565:21180] No AppShortcuts found - Skipping.
+2026-12-15 00:24:29.083 appintentsnltrainingprocessor[4993:19737] Parsing options for appintentsnltrainingprocessor
+2026-12-15 00:24:29.085 appintentsnltrainingprocessor[4993:19737] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app/PlugIns/XiaojiMusicTests.xctest (in target 'XiaojiMusicTests' from project 'XiaojiMusic')
     cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
@@ -30,90 +94,106 @@ Touch /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Bui
     cd /Users/runner/work/xiaoji-music-player/xiaoji-music-player
     /usr/bin/touch -c /Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Build/Products/Debug-iphonesimulator/XiaojiMusic.app
 
-2026-12-14 14:49:31.540570+0000 XiaojiMusic[6768:26506] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000002307c0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
-[1;36m[ 3][t 0][1797259772.197285890][Client.cpp:483]	Created managed client 1[0m
-[1;36m[ 3][t 0][1797259772.197285890][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-[1;36m[ 3][t 0][1797259772.230478286][Client.cpp:384]	Initialize client 1[0m
-[1;36m[ 3][t 4][1797259772.233072280][Td.cpp:146][#1][!MultiTd]	Create Td with layer 234, database version 14 and version 61 on 4 threads[0m
-[1;36m[ 3][t 4][1797259772.283549070][Td.cpp:1411][#1][!Td][&td_requests]	Sending update: updateOption {
+2026-12-15 00:28:19.361956+0000 XiaojiMusic[6440:25623] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600000225f60> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+[1;36m[ 3][t 0][1797294500.356348037][Client.cpp:483]	Created managed client 1[0m
+[1;36m[ 3][t 0][1797294500.356399297][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
+[1;36m[ 3][t 0][1797294500.394770145][Client.cpp:384]	Initialize client 1[0m
+[1;36m[ 3][t 4][1797294500.401207208][Td.cpp:146][#1][!MultiTd]	Create Td with layer 234, database version 14 and version 61 on 4 threads[0m
+[1;36m[ 3][t 4][1797294500.440958023][Td.cpp:1411][#1][!Td][&td_requests]	Sending update: updateOption {
   name = "version"
   value = optionValueString {
     value = "1.8.71"
   }
 }[0m
-[1;36m[ 3][t 0][1797259772.284687280][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x600000c2f060[0m
-[1;36m[ 3][t 4][1797259772.286527156][Td.cpp:1411][#1][!Td][&td_requests]	Sending update: updateOption {
+[1;36m[ 3][t 0][1797294500.441414117][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x600000c2e370[0m
+[1;36m[ 3][t 4][1797294500.441474199][Td.cpp:1411][#1][!Td][&td_requests]	Sending update: updateOption {
   name = "commit_hash"
   value = optionValueString {
     value = "96f502d3381f5b6b081c2c70a4dae8cfa09e3d56"
   }
 }[0m
-[1;36m[ 3][t 4][1797259772.286615133][Td.cpp:1427][#1][!Td][&td_requests]	Sending update: updateAuthorizationState {
+[1;36m[ 3][t 4][1797294500.442455053][Td.cpp:1427][#12026-12-15 00:28:21.818534+0000 XiaojiMusic[6440:29501] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-15 00:28:22.041439+0000 XiaojiMusic[6440:29489] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+][!Td][&td_requests]	Sending update: updateAuthorizationState {
   authorization_state = authorizationStateWaitTdlibParameters {
   }
 }[0m
-[1;36m[ 3][t 0][1797259772.288753986][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-[1;36m[ 3][t 4][1797259772.453546047][Td.cpp:294][#1][!Td][&td_requests]	Receive request 1: getOption {
+[1;36m[ 3][t 0][1797294500.443984985][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
+[1;36m[ 3][t 4][1797294503.350121021][Td.cpp:294][#1][!Td][&td_requests]	Receive request 1: getOption {
   name = "version"
 }[0m
-[1;36m[ 3][t 0][1797259772.453571081][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x600000c31bc0[0m
-[1;36m[ 3][t 0][1797259772.453659057][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-[1;36m[ 3][t 0][1797259772.453676223][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x60000000df50[0m
-[1;36m[ 3][t 0][1797259772.454492092][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-[1;36m[ 3][t 4][1797259772.455174922][Td.cpp:1444][#1][!Td][&td_requests]	Sending result for request 1: optionValueString {
+[1;36m[ 3][t 0][1797294503.350214958][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x600000c22df0[0m
+[1;36m[ 3][t 0][1797294503.350683927][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
+[1;36m[ 3][t 0][1797294503.350746154][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x60000000e4a0[0m
+[1;36m[ 3][t 0][1797294503.352717161][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
+[1;36m[ 3][t 4][1797294503.361728191][Td.cpp:1444][#1][!Td][&td_requests]	Sending result for request 1: optionValueString {
   value = "1.8.71"
 }[0m
-[1;36m[ 3][t 0][1797259773.065388202][Client.cpp:294][&td_requests]	End to wait for updates, returning object 1 0x60000027a4a0[0m
-[1;36m[ 3][t 0][1797259773.065494060][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-Test Suite 'All tests' started at 2026-12-14 14:49:41.326.
-Test Suite 'XiaojiMusicTests.xctest' started at 2026-12-14 14:49:41.328.
-Test Suite 'LyricParserTests' started at 2026-12-14 14:49:41.328.
+[1;36m[ 3][t 0][1797294504.640357255][Client.cpp:294][&td_requests]	End to wait for updates, returning object 1 0x6000002970e0[0m
+[1;36m[ 3][t 0][1797294504.640743970][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
+Test Suite 'All tests' started at 2026-12-15 00:28:25.711.
+Test Suite 'XiaojiMusicTests.xctest' started at 2026-12-15 00:28:25.713.
+Test Suite 'LibraryTests' started at 2026-12-15 00:28:25.713.
+Test Case '-[XiaojiMusicTests.LibraryTests testBareHyphenWhenLeftIsChinese]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testBareHyphenWhenLeftIsChinese]' passed (0.004 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testEnDashAndEmDash]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testEnDashAndEmDash]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testEnglishTitleKeepsHyphen]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testEnglishTitleKeepsHyphen]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testFullWidthDashWithoutSpaces]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testFullWidthDashWithoutSpaces]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testNameWithoutArtistStaysEmpty]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testNameWithoutArtistStaysEmpty]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testStandardDash]' started.
+/Users/runner/work/xiaoji-music-player/xiaoji-music-player/Tests/LibraryTests.swift:15: error: -[XiaojiMusicTests.LibraryTests testStandardDash] : XCTAssertEqual failed: ("11") is not equal to ("11.11")
+Test Case '-[XiaojiMusicTests.LibraryTests testStandardDash]' failed (0.751 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testTrackNumberPrefixIsDropped]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testTrackNumberPrefixIsDropped]' passed (0.002 seconds).
+Test Case '-[XiaojiMusicTests.LibraryTests testUnknownArtistStillHasTitle]' started.
+Test Case '-[XiaojiMusicTests.LibraryTests testUnknownArtistStillHasTitle]' passed (0.003 seconds).
+Test Suite 'LibraryTests' failed at 2026-12-15 00:28:26.780.
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.764 (1.066) seconds
+Test Suite 'LyricParserTests' started at 2026-12-15 00:28:26.780.
 Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsApplied]' started.
-Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsApplied]' passed (0.010 seconds).
+Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsApplied]' passed (0.358 seconds).
 Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsCaseInsensitive]' started.
-Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsCaseInsensitive]' passed (0.002 seconds).
+Test Case '-[XiaojiMusicTests.LyricParserTests testGlobalOffsetTagIsCaseInsensitive]' passed (0.001 seconds).
 Test Case '-[XiaojiMusicTests.LyricParserTests testInvalidOffsetDoesNotOverridePrevious]' started.
 Test Case '-[XiaojiMusicTests.LyricParserTests testInvalidOffsetDoesNotOverridePrevious]' passed (0.001 seconds).
 Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOfficialThreeParameterTags]' started.
-Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOfficialThreeParameterTags]' passed (0.075 seconds).
+Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOfficialThreeParameterTags]' passed (0.001 seconds).
 Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOffsetIsRelativeToLineStart]' started.
-Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOffsetIsRelativeToLineStart]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LyricParserTests testKRCOffsetIsRelativeToLineStart]' passed (0.015 seconds).
+Test Case '-[XiaojiMusicTests.LyricParserTests testLastLineDurationIsNotTotalLength]' started.
+Test Case '-[XiaojiMusicTests.LyricParserTests testLastLineDurationIsNotTotalLength]' passed (0.001 seconds).
 Test Case '-[XiaojiMusicTests.LyricParserTests testQRCTailCharacterSharesPreviousDuration]' started.
-Test Case '-[XiaojiMusicTests.LyricParserTests testQRCTailCharacterSharesPreviousDuration]' passed (0.002 seconds).
-Test Suite 'LyricParserTests' passed at 2026-12-14 14:49:41.419.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.090 (0.091) seconds
-Test Suite 'LyricSyncTests' started at 2026-12-14 14:49:41.419.
+Test Case '-[XiaojiMusicTests.LyricParserTests testQRCTailCharacterSharesPreviousDuration]' passed (0.001 seconds).
+Test Suite 'LyricParserTests' passed at 2026-12-15 00:28:27.158.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.376 (0.378) seconds
+Test Suite 'LyricSyncTests' started at 2026-12-15 00:28:27.158.
 Test Case '-[XiaojiMusicTests.LyricSyncTests testNoDelayGivesZero]' started.
 Test Case '-[XiaojiMusicTests.LyricSyncTests testNoDelayGivesZero]' passed (0.005 seconds).
 Test Case '-[XiaojiMusicTests.LyricSyncTests testNormalizeMakesZeroMeanUnitVariance]' started.
-Test Case '-[XiaojiMusicTests.LyricSyncTests testNormalizeMakesZeroMeanUnitVariance]' passed (0.001 seconds).
+Test Case '-[XiaojiMusicTests.LyricSyncTests testNormalizeMakesZeroMeanUnitVariance]' passed (0.002 seconds).
 Test Case '-[XiaojiMusicTests.LyricSyncTests testRecoversKnownDelay]' started.
-Test Case '-[XiaojiMusicTests.LyricSyncTests testRecoversKnownDelay]' passed (0.003 seconds).
+Test Case '-[XiaojiMusicTests.LyricSyncTests testRecoversKnownDelay]' passed (0.006 seconds).
 Test Case '-[XiaojiMusicTests.LyricSyncTests testUnrelatedSignalScoresLow]' started.
-/Users/runner/work/xiaoji-music-player/xiaoji-music-player/Tests/LyricSyncTests.swift:52: error: -[XiaojiMusicTests.LyricSyncTests testUnrelatedSignalScoresLow] : XCTAssertLessThan failed: ("0.9780448757386869") is not less than ("0.45")
-Test Case '-[XiaojiMusicTests.LyricSyncTests testUnrelatedSignalScoresLow]' failed (1.566 seconds).
-Test Suite 'LyricSyncTests' failed at 2026-12-14 14:49:43.069.
-	 Executed 4 tests, with 1 failure (0 unexpected) in 1.575 (1.650) seconds
-[1;36m[ 3][t 0][1797259783.069580078][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x0[0m
-[1;36m[ 3][t 0][1797259783.069719076][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-Test Suite 'XiaojiMusicTests.xctest' failed at 2026-12-14 14:49:43.070.
-	 Executed 10 tests, with 1 failure (0 unexpected) in 1.665 (1.742) seconds
-Test Suite 'All tests' failed at 2026-12-14 14:49:43.071.
-	 Executed 10 tests, with 1 failure (0 unexpected) in 1.665 (1.745) seconds
-[1;36m[ 3][t 0][1797259793.071027040][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x0[0m
-[1;36m[ 3][t 0][1797259793.071311235][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-[1;36m[ 3][t 0][1797259803.073784112][Client.cpp:294][&td_requests]	End to wait for updates, returning object 0 0x0[0m
-[1;36m[ 3][t 0][1797259803.075874090][Client.cpp:281][&td_requests]	Begin to wait for updates with timeout 10.000000[0m
-2026-12-14 14:50:10.924695+0000 XiaojiMusic[6768:28003] [Default] Xcode took 27.65 seconds to acknowledge that testing finished.
-2026-12-14 14:52:24.720 xcodebuild[1399:7260] [MT] IDETestOperationsObserverDebug: 335.963 elapsed -- Testing started completed.
-2026-12-14 14:52:24.729 xcodebuild[1399:7260] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-14 14:52:24.729 xcodebuild[1399:7260] [MT] IDETestOperationsObserverDebug: 335.965 sec, +335.965 sec -- end
+Test Case '-[XiaojiMusicTests.LyricSyncTests testUnrelatedSignalScoresLow]' passed (0.003 seconds).
+Test Suite 'LyricSyncTests' passed at 2026-12-15 00:28:27.175.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
+Test Suite 'XiaojiMusicTests.xctest' failed at 2026-12-15 00:28:27.175.
+	 Executed 19 tests, with 1 failure (0 unexpected) in 1.156 (1.462) seconds
+Test Suite 'All tests' failed at 2026-12-15 00:28:27.327.
+	 Executed 19 tests, with 1 failure (0 unexpected) in 1.156 (1.615) seconds
+2026-12-15 00:30:42.933 xcodebuild[1585:7869] [MT] IDETestOperationsObserverDebug: 373.588 elapsed -- Testing started completed.
+2026-12-15 00:30:42.934 xcodebuild[1585:7869] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-15 00:30:42.934 xcodebuild[1585:7869] [MT] IDETestOperationsObserverDebug: 373.588 sec, +373.588 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Logs/Test/Test-XiaojiMusicTests-2026.12.14_14-44-27-+0000.xcresult
+	/Users/runner/work/xiaoji-music-player/xiaoji-music-player/build-tests/Logs/Test/Test-XiaojiMusicTests-2026.12.15_00-22-16-+0000.xcresult
 
 Failing tests:
-	LyricSyncTests.testUnrelatedSignalScoresLow()
+	LibraryTests.testStandardDash()
 
 ** TEST FAILED **
 
