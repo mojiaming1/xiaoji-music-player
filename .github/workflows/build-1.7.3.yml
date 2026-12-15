@@ -1,0 +1,101 @@
+name: build-1.7.3
+on:
+  push:
+    paths:
+      - '.github/workflows/build-1.7.3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore source
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/aHdfDtes2F" -o /tmp/xiaoji-src.zip
+          unzip -q -o /tmp/xiaoji-src.zip -d .
+          ls Sources Tests
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: build/SPM
+          key: spm-tdlib-1.8.71-xcode15-v2
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          mkdir -p build/SPM
+          if ! xcodebuild test \
+            -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusicTests \
+            -sdk iphonesimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' \
+            -derivedDataPath build-tests \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > /tmp/test.log 2>&1; then
+            tail -n 200 /tmp/test.log > test-error.txt || true
+            git config user.name "xiaoji-bot"
+            git config user.email "xiaoji-bot@users.noreply.github.com"
+            git add -f test-error.txt
+            git commit -m "Record 1.7.3 test failure" || true
+            git push origin HEAD:main || true
+            tail -n 60 /tmp/test.log
+            exit 66
+          fi
+          grep -E "Test Suite|Test Case.*passed|Executed" /tmp/test.log | tail -n 40
+
+      - name: Build app
+        run: |
+          set -o pipefail
+          if ! xcodebuild -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusic \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > /tmp/build.log 2>&1; then
+            tail -n 300 /tmp/build.log > build-error.txt || true
+            git add -f build-error.txt
+            git commit -m "Record 1.7.3 build error" || true
+            git push origin HEAD:main || true
+            tail -n 100 /tmp/build.log
+            exit 65
+          fi
+          tail -n 20 /tmp/build.log
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphoneos/XiaojiMusic.app"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr XiaojiMusic-1.7.3-unsigned.ipa Payload
+          md5sum XiaojiMusic-1.7.3-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XiaojiMusic-1.7.3-ipa
+          path: XiaojiMusic-1.7.3-unsigned.ipa
+          retention-days: 14
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.7.3-${{ github.run_number }}
+          name: XiaojiMusic 1.7.3 ${{ github.run_number }}
+          files: XiaojiMusic-1.7.3-unsigned.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
