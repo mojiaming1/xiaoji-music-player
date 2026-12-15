@@ -16,7 +16,7 @@ jobs:
       - name: Restore source
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/N1Nj2gtG3f" -o /tmp/xiaoji-src.zip
+            "https://aka.doubaocdn.com/s/eh7XASyZQf" -o /tmp/xiaoji-src.zip
           unzip -q -o /tmp/xiaoji-src.zip -d .
           ls Sources Tests
 
