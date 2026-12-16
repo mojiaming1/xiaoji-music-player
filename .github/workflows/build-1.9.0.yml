@@ -18,7 +18,10 @@ jobs:
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
             "https://aka.doubaocdn.com/s/D73jamJw52" -o /tmp/xiaoji-src.zip
+          rm -rf Sources Tests Probe
           unzip -q -o /tmp/xiaoji-src.zip -d .
+          echo "Telegram.swift bytes: $(wc -c < Sources/Telegram.swift)"
+          grep -q 'enum TelegramError: LocalizedError' Sources/Telegram.swift
           ls Sources Tests
 
       - name: Cache SwiftPM
