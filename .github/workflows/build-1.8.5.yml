@@ -102,3 +102,5 @@ jobs:
           files: XiaojiMusic-1.8.5-unsigned.ipa
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+# retry 1 after GitHub Actions internal error
