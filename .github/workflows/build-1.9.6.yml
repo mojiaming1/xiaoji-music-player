@@ -17,7 +17,7 @@ jobs:
       - name: Restore source
         run: |
           curl -4 -L --http1.1 --retry 10 --retry-all-errors \
-            "https://aka.doubaocdn.com/s/sWLT6quz3t" -o /tmp/xiaoji-src.zip
+            "https://aka.doubaocdn.com/s/BY50oL4Pct" -o /tmp/xiaoji-src.zip
           rm -rf Sources Tests Probe
           unzip -q -o /tmp/xiaoji-src.zip -d .
           echo "Telegram.swift bytes: $(wc -c < Sources/Telegram.swift)"
