@@ -112,8 +112,8 @@ struct ChristmasTreeOverlay: View {
         // 定时轮换：播放时每 20 秒一套，暂停时 36 秒；最后 2.5 秒平滑过渡到下一套。
         let period = playing ? 20.0 : 36.0
         let cycle = t / period
-        let index = Int(cycle) % Self.themes.count
-        let phase = cycle - Double(Int(cycle))
+        let index = Int(cycle.rounded(.down)) % Self.themes.count
+        let phase = cycle - Double(Int(cycle.rounded(.down)))
         let fadeStart = 1.0 - 2.5 / period
         guard phase > fadeStart else { return Self.themes[index] }
         var f = (phase - fadeStart) / (1.0 - fadeStart)
@@ -137,7 +137,7 @@ struct ChristmasTreeOverlay: View {
 
     // 确定性伪随机：同一颗粒子每帧位置一致，不闪烁。
     private func rand(_ seed: Int) -> Double {
-        var x = UInt64(seed &* 2654435761 + 1013904223)
+        var x = UInt64(bitPattern: Int64(seed &* 2654435761 &+ 1013904223))
         x ^= x >> 13; x &*= 0x5bd1e995; x ^= x >> 15
         return Double(x % 100000) / 100000.0
     }
@@ -355,7 +355,7 @@ struct ChristmasTreeOverlay: View {
         for burst in 0..<3 {
             let local = (t / cycle + Double(burst) / 3.0)
             let phase = local.truncatingRemainder(dividingBy: 1.0)
-            let round = Int(local)
+            let round = Int(local.rounded(.down))
             let cx = size.width * (0.18 + 0.64 * rand(burst * 131 + round * 17))
             let cy = size.height * (0.14 + 0.22 * rand(burst * 197 + round * 29))
             let base = palette[(burst + round) % palette.count]
