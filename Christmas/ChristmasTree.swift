@@ -14,6 +14,9 @@ import SwiftUI
 struct ChristmasTreeOverlay: View {
     var playing: Bool
     var coverHue: Double? = nil
+    /// 歌词页传 true：整树降到 0.35 透明度垫在歌词后面，不抢字；
+    /// 封面页传 false：树是主视觉（大封面由补丁隐藏，标题在树下）。
+    var dimmed: Bool = false
 
     /// 12 月 20–26 日默认开启，其余时间靠播放页底部按钮手动开。
     static var isSeason: Bool {
@@ -36,6 +39,8 @@ struct ChristmasTreeOverlay: View {
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
+        .opacity(dimmed ? 0.35 : 1.0)
+        .animation(.easeInOut(duration: 0.25), value: dimmed)
     }
 
     // MARK: - 主题
@@ -131,7 +136,9 @@ struct ChristmasTreeOverlay: View {
 
     private func treeGeometry(_ size: CGSize)
         -> (cx: Double, topY: Double, bottomY: Double, maxR: Double) {
-        (size.width / 2, size.height * 0.10, size.height * 0.62,
+        // 树身收在屏幕上半部（8%–45%），正好占原大封面的位置，
+        // 礼物盒在树下、歌名歌手再往下，互不重叠（网易云式布局）。
+        (size.width / 2, size.height * 0.08, size.height * 0.45,
          min(size.width * 0.36, 170.0))
     }
 
