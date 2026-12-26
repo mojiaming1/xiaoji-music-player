@@ -31,6 +31,11 @@ jobs:
           grep -q 'showDeleteConfirm' Sources/FoliaUI.swift
           grep -q 'deleteCachedFile' Sources/Telegram.swift
           grep -q 'shuffleDeck' Sources/Player.swift
+          cp Christmas/ChristmasTree.swift Sources/ChristmasTree.swift
+          python3 Christmas/patch_folia.py
+          grep -q 'struct ChristmasTreeOverlay' Sources/ChristmasTree.swift
+          grep -q 'ChristmasTreeOverlay(playing:' Sources/FoliaUI.swift
+          grep -q 'tree.fill' Sources/FoliaUI.swift
           ls Sources Tests
 
       - name: Cache SwiftPM
