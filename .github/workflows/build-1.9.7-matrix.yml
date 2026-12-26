@@ -1,0 +1,149 @@
+name: build-1.9.7-matrix
+on:
+  push:
+    paths:
+      - '.github/workflows/build-1.9.7-matrix.yml'
+
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test-and-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore source
+        run: |
+          curl -4 -L --http1.1 --retry 10 --retry-all-errors \
+            "https://aka.doubaocdn.com/s/mtBeVL7tPl" -o /tmp/xiaoji-src.zip
+          rm -rf Sources Tests Probe
+          unzip -q -o /tmp/xiaoji-src.zip -d .
+          echo "Telegram.swift bytes: $(wc -c < Sources/Telegram.swift)"
+          grep -q 'enum TelegramError: LocalizedError' Sources/Telegram.swift
+          grep -q 'downloadInChunks' Sources/Telegram.swift
+          grep -q 'cancelDownload' Sources/Telegram.swift
+          grep -q 'startBatchDownload' Sources/Telegram.swift
+          grep -q 'coveredBytes' Sources/RemotePlayback.swift
+          grep -q 'showBatchDeleteConfirm' Sources/Views.swift
+          grep -q 'deleteSongButton' Sources/FoliaUI.swift
+          grep -q 'showDeleteConfirm' Sources/FoliaUI.swift
+          grep -q 'deleteCachedFile' Sources/Telegram.swift
+          grep -q 'shuffleDeck' Sources/Player.swift
+          grep -q 'enum ChristmasTreeTheme' Sources/ChristmasTree.swift
+          grep -q 'AVPlayerLooper' Sources/ChristmasTree.swift
+          grep -q 'ChristmasTreeVideoView' Sources/ChristmasTree.swift
+          grep -q 'xmas_starwish' Sources/ChristmasTree.swift
+          grep -q 'ChristmasTreeStage' Sources/FoliaUI.swift
+          grep -q 'ChristmasTreePicker' Sources/FoliaUI.swift
+          grep -q 'ChristmasTreeVideoTests' Tests/ChristmasTreeVideoTests.swift
+          echo "Christmas videos: $(find Sources/ChristmasTreeVideos -name 'xmas_*.mp4' | wc -l)"
+          test "$(find Sources/ChristmasTreeVideos -name 'xmas_*.mp4' | wc -l)" -eq 7
+          ls -lh Sources/ChristmasTreeVideos
+          grep -A1 'MARKETING_VERSION' project.yml
+          grep -A1 'CURRENT_PROJECT_VERSION' project.yml
+          ls Sources Tests
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: build/SPM
+          key: spm-tdlib-1.8.71-xcode15-v2
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          mkdir -p build/SPM
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for rt in d.values() for x in rt if x["name"].startswith("iPhone")))')
+          echo "simulator: $UDID"
+          if ! xcodebuild test \
+            -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusicTests \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath build-tests \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > /tmp/test.log 2>&1; then
+            tail -n 200 /tmp/test.log > test-error.txt || true
+            git config user.name "xiaoji-bot"
+            git config user.email "xiaoji-bot@users.noreply.github.com"
+            git add -f test-error.txt
+            git commit -m "Record 1.9.7 test failure" || true
+            git push origin HEAD:main || true
+            tail -n 60 /tmp/test.log
+            exit 66
+          fi
+          grep -E "Test Suite|Test Case.*passed|Executed" /tmp/test.log | tail -n 40
+
+      - name: Build app
+        run: |
+          set -o pipefail
+          if ! xcodebuild -project XiaojiMusic.xcodeproj \
+            -scheme XiaojiMusic \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath build/SPM \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > /tmp/build.log 2>&1; then
+            tail -n 300 /tmp/build.log > build-error.txt || true
+            git add -f build-error.txt
+            git commit -m "Record 1.9.7 build error" || true
+            git push origin HEAD:main || true
+            tail -n 100 /tmp/build.log
+            exit 65
+          fi
+          tail -n 20 /tmp/build.log
+
+      - name: Verify app icon and Christmas videos
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphoneos/XiaojiMusic.app"
+          ls -la "$APP" | grep -iE 'AppIcon|Assets.car|xmas_' || true
+          plutil -p "$APP/Info.plist" | grep -iE 'CFBundleShortVersionString|CFBundleIcon|CFBundleIcons' || true
+          plutil -p "$APP/Info.plist" | grep -q '1.9.7'
+          if ! ls "$APP" | grep -q 'AppIcon'; then
+            echo "missing compiled AppIcon"
+            ls -la "$APP"
+            exit 64
+          fi
+          COUNT=$(find "$APP" -name 'xmas_*.mp4' | wc -l | tr -d ' ')
+          echo "bundled Christmas videos: $COUNT"
+          find "$APP" -name 'xmas_*.mp4' -exec ls -lh {} \;
+          test "$COUNT" -eq 7
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP="build/Build/Products/Release-iphoneos/XiaojiMusic.app"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qr XiaojiMusic-1.9.7-unsigned.ipa Payload
+          md5sum XiaojiMusic-1.9.7-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XiaojiMusic-1.9.7-ipa-${{ matrix.os }}
+          path: XiaojiMusic-1.9.7-unsigned.ipa
+          retention-days: 14
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.9.7-${{ github.run_number }}-${{ matrix.os }}
+          name: XiaojiMusic 1.9.7 ${{ github.run_number }} ${{ matrix.os }}
+          files: XiaojiMusic-1.9.7-unsigned.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
