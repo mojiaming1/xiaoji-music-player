@@ -1,21 +1,20 @@
 import SwiftUI
 
-/// 圣诞树特效（基于 1.9.5 重做，网易云 + QQ 音乐合体版）：
-/// 6 种整树配色主题平滑过渡 + 螺旋灯串 + 树下礼物盒 + 发光音符树顶
-/// + 飘雪 + 主题色烟花。纯 Canvas + TimelineView，无第三方依赖，iOS 16 可用。
-/// 播放时转得快、烟花密、换色勤；暂停时放慢，不抢歌词和封面。
+/// 圣诞树特效（1.9.5，烟花粒子版，自研实现，未使用任何第三方素材）：
+/// ~2600 颗发光粒子按分层树冠轮廓排布（中心密、边缘垂枝），加色混合
+/// 叠出辉光；自下而上的亮波周期扫过整树，像烟花重新点亮树形；
+/// 树周有主题色烟花绽放、星空背景、树顶星呼吸。6 套整树配色主题
+/// 平滑轮换（或按 coverHue 固定）。纯 Canvas + TimelineView，iOS 16。
 ///
-/// 主题选择：
-/// - 传入 coverHue（封面主色色相 0...1）时，按色相就近选一套主题并固定，
-///   切歌换封面即换色（网易云式）。
-/// - 未传入时，6 套主题定时轮换、平滑过渡（当前补丁走这条：
-///   1.9.5 FoliaUI 里没有可确认的封面颜色状态，先不猜属性名以免编译失败；
-///   以后确认了封面状态，把色相传进来即可切换到封面变色）。
+/// 布局（补丁侧，a592c5a）：封面页开树时大封面隐藏，树占封面位置
+/// 成主视觉、歌名歌手在树下；歌词页 dimmed 整树 0.35 透明度垫底。
+///
+/// 溢出安全：时间先对一周取余再参与运算，随机种子只用小整数取余，
+/// 不对大时间戳做 Int 乘法（此前闪退的根因，cf2129b）。
 struct ChristmasTreeOverlay: View {
     var playing: Bool
     var coverHue: Double? = nil
-    /// 歌词页传 true：整树降到 0.35 透明度垫在歌词后面，不抢字；
-    /// 封面页传 false：树是主视觉（大封面由补丁隐藏，标题在树下）。
+    /// 歌词页传 true：整树降到 0.35 透明度垫在歌词后面，不抢字。
     var dimmed: Bool = false
 
     /// 12 月 20–26 日默认开启，其余时间靠播放页底部按钮手动开。
@@ -27,14 +26,17 @@ struct ChristmasTreeOverlay: View {
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             Canvas { context, size in
+                // 时间对一周取余：sin/周期运算数值始终温和，不溢出。
                 let t = timeline.date.timeIntervalSinceReferenceDate
+                    .truncatingRemainder(dividingBy: 604_800)
                 let theme = currentTheme(at: t)
-                drawSnow(&context, size: size, t: t)
-                drawTree(&context, size: size, t: t, theme: theme)
-                drawGarland(&context, size: size, t: t, theme: theme)
-                drawGifts(&context, size: size, t: t, theme: theme)
-                drawTopper(&context, size: size, t: t, theme: theme)
-                drawFireworks(&context, size: size, t: t, theme: theme)
+                var ctx = context
+                ctx.blendMode = .plusLighter   // 加色混合 = 发光感
+                drawStars(&ctx, size: size, t: t)
+                drawTree(&ctx, size: size, t: t, theme: theme)
+                drawTopper(&ctx, size: size, t: t, theme: theme)
+                drawFireworks(&ctx, size: size, t: t, theme: theme)
+                drawSnow(&ctx, size: size, t: t)
             }
         }
         .ignoresSafeArea()
@@ -43,7 +45,7 @@ struct ChristmasTreeOverlay: View {
         .animation(.easeInOut(duration: 0.25), value: dimmed)
     }
 
-    // MARK: - 主题
+    // MARK: - 主题（6 套整树配色）
 
     private struct RGB {
         var r: Double, g: Double, b: Double
@@ -58,55 +60,46 @@ struct ChristmasTreeOverlay: View {
     }
 
     private struct Theme {
-        var primary: RGB    // 树身主色
-        var secondary: RGB  // 树身辅色（粒子间混色）
-        var accent: RGB     // 装饰球 / 烟花点缀
-        var garland: RGB    // 螺旋灯串
-        var glow: RGB       // 树身光晕
+        var primary: RGB
+        var secondary: RGB
+        var accent: RGB
+        var spark: RGB   // 火花/灯珠色
     }
 
-    /// 6 套主题：经典绿 / 蓝紫 / 白银 / 橙红金 / 粉品红 / 青绿。
     private static let themes: [Theme] = [
-        Theme(primary: RGB(r: 0.25, g: 0.95, b: 0.45),
+        Theme(primary: RGB(r: 0.25, g: 0.95, b: 0.45),   // 经典绿
               secondary: RGB(r: 0.10, g: 0.65, b: 0.30),
               accent: RGB(r: 1.00, g: 0.30, b: 0.30),
-              garland: RGB(r: 1.00, g: 0.90, b: 0.55),
-              glow: RGB(r: 0.20, g: 0.90, b: 0.40)),
-        Theme(primary: RGB(r: 0.45, g: 0.50, b: 1.00),
+              spark: RGB(r: 1.00, g: 0.90, b: 0.55)),
+        Theme(primary: RGB(r: 0.45, g: 0.50, b: 1.00),   // 蓝紫
               secondary: RGB(r: 0.65, g: 0.35, b: 1.00),
               accent: RGB(r: 0.55, g: 0.90, b: 1.00),
-              garland: RGB(r: 0.90, g: 0.92, b: 1.00),
-              glow: RGB(r: 0.45, g: 0.45, b: 1.00)),
-        Theme(primary: RGB(r: 0.95, g: 0.97, b: 1.00),
+              spark: RGB(r: 0.90, g: 0.92, b: 1.00)),
+        Theme(primary: RGB(r: 0.95, g: 0.97, b: 1.00),   // 白银
               secondary: RGB(r: 0.70, g: 0.78, b: 0.90),
               accent: RGB(r: 1.00, g: 0.85, b: 0.40),
-              garland: RGB(r: 1.00, g: 0.95, b: 0.75),
-              glow: RGB(r: 0.85, g: 0.90, b: 1.00)),
-        Theme(primary: RGB(r: 1.00, g: 0.45, b: 0.20),
+              spark: RGB(r: 1.00, g: 0.95, b: 0.75)),
+        Theme(primary: RGB(r: 1.00, g: 0.45, b: 0.20),   // 橙红金
               secondary: RGB(r: 1.00, g: 0.70, b: 0.25),
               accent: RGB(r: 1.00, g: 0.85, b: 0.30),
-              garland: RGB(r: 1.00, g: 0.92, b: 0.60),
-              glow: RGB(r: 1.00, g: 0.50, b: 0.20)),
-        Theme(primary: RGB(r: 1.00, g: 0.40, b: 0.75),
+              spark: RGB(r: 1.00, g: 0.92, b: 0.60)),
+        Theme(primary: RGB(r: 1.00, g: 0.40, b: 0.75),   // 粉品红
               secondary: RGB(r: 0.90, g: 0.25, b: 0.95),
               accent: RGB(r: 1.00, g: 0.75, b: 0.90),
-              garland: RGB(r: 1.00, g: 0.90, b: 0.95),
-              glow: RGB(r: 1.00, g: 0.40, b: 0.80)),
-        Theme(primary: RGB(r: 0.20, g: 0.95, b: 0.80),
+              spark: RGB(r: 1.00, g: 0.90, b: 0.95)),
+        Theme(primary: RGB(r: 0.20, g: 0.95, b: 0.80),   // 青绿
               secondary: RGB(r: 0.15, g: 0.75, b: 0.55),
               accent: RGB(r: 0.60, g: 1.00, b: 0.90),
-              garland: RGB(r: 0.90, g: 1.00, b: 0.95),
-              glow: RGB(r: 0.20, g: 0.95, b: 0.75)),
+              spark: RGB(r: 0.90, g: 1.00, b: 0.95)),
     ]
 
-    /// 封面色相 → 主题下标（白银无对应色相，只在轮换里出现）。
     private func themeIndex(forHue hue: Double) -> Int {
         switch hue {
-        case 0.03..<0.14: return 3   // 橙红金
-        case 0.14..<0.38: return 0   // 经典绿
-        case 0.38..<0.55: return 5   // 青绿
-        case 0.55..<0.83: return 1   // 蓝紫
-        default: return 4            // 粉品红（含红色端）
+        case 0.03..<0.14: return 3
+        case 0.14..<0.38: return 0
+        case 0.38..<0.55: return 5
+        case 0.55..<0.83: return 1
+        default: return 4
         }
     }
 
@@ -114,271 +107,268 @@ struct ChristmasTreeOverlay: View {
         if let hue = coverHue {
             return Self.themes[themeIndex(forHue: hue)]
         }
-        // 定时轮换：播放时每 20 秒一套，暂停时 36 秒；最后 2.5 秒平滑过渡到下一套。
+        // 定时轮换：播放 20 秒一套，暂停 36 秒；末尾 2.5 秒平滑过渡。
         let period = playing ? 20.0 : 36.0
         let cycle = t / period
-        let index = Int(cycle.rounded(.down)) % Self.themes.count
-        let phase = cycle - Double(Int(cycle.rounded(.down)))
+        let whole = cycle.rounded(.down)
+        let index = Int(whole.truncatingRemainder(
+            dividingBy: Double(Self.themes.count)))
+        let phase = cycle - whole
         let fadeStart = 1.0 - 2.5 / period
         guard phase > fadeStart else { return Self.themes[index] }
         var f = (phase - fadeStart) / (1.0 - fadeStart)
-        f = f * f * (3 - 2 * f)  // smoothstep
+        f = f * f * (3 - 2 * f)
         let a = Self.themes[index]
         let b = Self.themes[(index + 1) % Self.themes.count]
         return Theme(primary: RGB.lerp(a.primary, b.primary, f),
                      secondary: RGB.lerp(a.secondary, b.secondary, f),
                      accent: RGB.lerp(a.accent, b.accent, f),
-                     garland: RGB.lerp(a.garland, b.garland, f),
-                     glow: RGB.lerp(a.glow, b.glow, f))
+                     spark: RGB.lerp(a.spark, b.spark, f))
     }
 
-    // MARK: - 几何（树身范围，三处共用）
+    // MARK: - 几何与粒子表（预计算一次）
 
     private func treeGeometry(_ size: CGSize)
         -> (cx: Double, topY: Double, bottomY: Double, maxR: Double) {
-        // 树身收在屏幕上半部（8%–45%），正好占原大封面的位置，
-        // 礼物盒在树下、歌名歌手再往下，互不重叠（网易云式布局）。
-        (size.width / 2, size.height * 0.08, size.height * 0.45,
-         min(size.width * 0.36, 170.0))
+        // 树身占屏幕 7.5%–47%，正好是原大封面的位置，标题在其下。
+        (size.width / 2, size.height * 0.075, size.height * 0.47,
+         min(size.width * 0.40, 175.0))
     }
 
-    // 确定性伪随机：同一颗粒子每帧位置一致，不闪烁。
+    private struct Particle {
+        var f: Double      // 0 顶 → 1 底
+        var x: Double      // -1...1 相对半宽
+        var phase: Double
+        var size: Double
+        var cls: Int       // 0-4 主/辅混色档，5 点缀，6 火花
+        var tw: Double
+    }
+
+    /// ~2600 颗：底部更密（sqrt 分布）、中心密（三角分布）、
+    /// 16% 边缘火花。确定性生成，每帧位置只随时间微动。
+    private static let particles: [Particle] = {
+        var state: UInt64 = 0x9E3779B97F4A7C15
+        func next() -> Double {
+            state ^= state << 13; state ^= state >> 7; state ^= state << 17
+            return Double(state % 100_000) / 100_000.0
+        }
+        return (0..<2600).map { _ in
+            let f = sqrt(next())
+            var x = next() + next() - 1
+            if next() < 0.16 {
+                x = (x < 0 ? -1.0 : 1.0) * (0.72 + next() * 0.28)
+            }
+            let roll = next()
+            let cls = roll < 0.06 ? 5 : (roll < 0.15 ? 6
+                        : min(4, Int(next() * 5)))
+            return Particle(f: f, x: x, phase: next() * 6.283,
+                            size: 0.6 + next() * 1.5, cls: cls,
+                            tw: 0.6 + next() * 2.2)
+        }
+    }()
+
+    /// 小种子确定性伪随机（种子先取余，绝不溢出）。
     private func rand(_ seed: Int) -> Double {
-        var x = UInt64(bitPattern: Int64(seed &* 2654435761 &+ 1013904223))
+        var x = UInt64(bitPattern: Int64(
+            (seed % 100_000) &* 2654435761 &+ 1013904223))
         x ^= x >> 13; x &*= 0x5bd1e995; x ^= x >> 15
-        return Double(x % 100000) / 100000.0
+        return Double(x % 100_000) / 100_000.0
     }
 
-    // MARK: - 飘雪
+    // MARK: - 星空
 
-    private func drawSnow(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {
-        for i in 0..<90 {
-            let speed = 14.0 + rand(i) * 26.0
-            let x0 = rand(i + 1000) * size.width
-            let drift = sin(t * 0.7 + rand(i + 2000) * 6.28) * 14.0
-            let y = (rand(i + 3000) * size.height + t * speed)
-                .truncatingRemainder(dividingBy: size.height + 20) - 10
-            let r = 1.0 + rand(i + 4000) * 2.2
-            let rect = CGRect(x: x0 + drift, y: y, width: r * 2, height: r * 2)
-            ctx.fill(Path(ellipseIn: rect),
-                     with: .color(.white.opacity(0.25 + rand(i + 5000) * 0.55)))
+    private func drawStars(_ ctx: inout GraphicsContext,
+                           size: CGSize, t: Double) {
+        var buckets = [Path](repeating: Path(), count: 3)
+        for i in 0..<170 {
+            let x = rand(i * 3 + 11) * size.width
+            let y = rand(i * 3 + 12) * size.height * 0.75
+            let r = 0.4 + rand(i * 3 + 13) * 1.3
+            let a = abs(sin(t * 0.9 + rand(i + 77) * 6.283))
+            let level = min(2, Int(a * 3))
+            buckets[level].addEllipse(in: CGRect(
+                x: x - r, y: y - r, width: r * 2, height: r * 2))
+        }
+        for (level, path) in buckets.enumerated() {
+            ctx.fill(path, with: .color(
+                .white.opacity(0.18 + Double(level) * 0.24)))
         }
     }
 
-    // MARK: - 粒子树身
+    // MARK: - 烟花粒子树身
 
     private func drawTree(_ ctx: inout GraphicsContext, size: CGSize,
                           t: Double, theme: Theme) {
         let (cx, topY, bottomY, maxR) = treeGeometry(size)
-        let spin = t * (playing ? 0.55 : 0.22)
 
-        // 树身光晕（随主题变色）
-        let glowRect = CGRect(x: cx - maxR * 1.25, y: topY - 30,
-                              width: maxR * 2.5, height: (bottomY - topY) + 90)
+        // 树身大光晕
+        let glowRect = CGRect(x: cx - maxR * 1.3, y: topY - 40,
+                              width: maxR * 2.6,
+                              height: (bottomY - topY) + 110)
         ctx.fill(Path(ellipseIn: glowRect),
                  with: .radialGradient(Gradient(colors: [
-                    theme.glow.color(0.16), .clear]),
+                    theme.primary.color(0.20), .clear]),
                     center: CGPoint(x: cx, y: (topY + bottomY) / 2),
-                    startRadius: 10, endRadius: maxR * 1.4))
+                    startRadius: 10, endRadius: maxR * 1.45))
 
-        // 螺旋粒子：高度越高半径越小，绕轴旋转，背面粒子变暗变小。
-        // 主/辅色按粒子混排，少量装饰球用主题点缀色。
-        let count = 520
-        for i in 0..<count {
-            let f = Double(i) / Double(count)              // 0 顶 → 1 底
-            let y = topY + f * (bottomY - topY)
-            let radius = maxR * pow(f, 0.82)
-            let theta = f * 22.0 + spin + rand(i + 7000) * 0.35
-            let depth = cos(theta)                          // 1 正面 / -1 背面
-            let x = cx + sin(theta) * radius
-            let front = (depth + 1) / 2
-            let isOrnament = i % 17 == 0 || i % 17 == 9
-            let r = (1.1 + front * 2.4 + rand(i + 8000) * 1.2)
-                * (isOrnament ? 1.5 : 1.0)
-            let twinkle = 0.72 + 0.28 * sin(t * 3.0 + rand(i + 9000) * 6.28)
-            let base = isOrnament ? theme.accent
-                : (i % 3 == 0 ? theme.secondary : theme.primary)
-            let alpha = (0.18 + front * 0.82) * twinkle
-            let rect = CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)
-            ctx.fill(Path(ellipseIn: rect), with: .color(base.color(alpha)))
-            if front > 0.92 {
-                // 正面亮点加一层小光晕，像灯串反光。
-                let halo = rect.insetBy(dx: -r * 1.6, dy: -r * 1.6)
-                ctx.fill(Path(ellipseIn: halo),
-                         with: .color(base.color(0.10 * twinkle)))
+        // 7 种颜色档 × 5 档透明度分桶合并填充：2600 颗只填 35 次。
+        let colors: [RGB] = (0...4).map {
+            RGB.lerp(theme.primary, theme.secondary, Double($0) / 4)
+        } + [theme.accent, theme.spark]
+        var core = [Path](repeating: Path(), count: 7 * 5)
+        var halo = [Path](repeating: Path(), count: 7)
+
+        // 自下而上的亮波：周期扫过整树，像烟花重新点亮树形。
+        let wavePeriod = playing ? 4.0 : 7.0
+        let wave = 1 - t.truncatingRemainder(dividingBy: wavePeriod)
+            / wavePeriod
+        let swaySpeed = playing ? 0.9 : 0.4
+
+        for (i, p) in Self.particles.enumerated() {
+            let tier = 1 - 0.07 * sin(p.f * Double.pi * 7)
+            let half = maxR * (0.05 + 0.95 * pow(p.f, 0.85)) * tier
+            let x = cx + p.x * half
+                + sin(t * swaySpeed + p.phase) * (1 + p.f * 3)
+            let y = topY + p.f * (bottomY - topY)
+                + pow(abs(p.x), 1.6) * size.height * 0.028 * p.f
+                + sin(t * 1.3 + p.phase * 2) * 1.2
+            let twinkle = 0.55 + 0.45 * sin(t * p.tw * 2.4 + p.phase * 3)
+            let d = p.f - wave
+            let boost = exp(-d * d / 0.008) * 0.9
+            let alpha = min(1, (0.28 + 0.62 * twinkle)
+                            * (1 - abs(p.x) * 0.35) + boost)
+            let r = p.size * (1 + boost * 0.7)
+            let level = min(4, Int(alpha * 5))
+            core[p.cls * 5 + level].addEllipse(in: CGRect(
+                x: x - r, y: y - r, width: r * 2, height: r * 2))
+            if i % 4 == 0 {   // 四分之一粒子带大光晕，叠出辉光
+                let hr = p.size * 3.2
+                halo[p.cls].addEllipse(in: CGRect(
+                    x: x - hr, y: y - hr, width: hr * 2, height: hr * 2))
+            }
+        }
+        for cls in 0..<7 {
+            ctx.fill(halo[cls], with: .color(colors[cls].color(0.10)))
+        }
+        for cls in 0..<7 {
+            for level in 0..<5 {
+                let alpha = 0.14 + Double(level) * 0.21
+                ctx.fill(core[cls * 5 + level],
+                         with: .color(colors[cls].color(alpha)))
             }
         }
 
-        // 树干
-        let trunk = CGRect(x: cx - 7, y: bottomY + 4, width: 14, height: 26)
-        ctx.fill(Path(roundedRect: trunk, cornerRadius: 4),
-                 with: .color(Color(red: 0.45, green: 0.28, blue: 0.16).opacity(0.9)))
+        // 地面光晕（树下反射）
+        let ground = CGRect(x: cx - maxR * 1.15, y: bottomY + 6,
+                            width: maxR * 2.3, height: 40)
+        ctx.fill(Path(ellipseIn: ground),
+                 with: .radialGradient(Gradient(colors: [
+                    theme.primary.color(0.32), .clear]),
+                    center: CGPoint(x: cx, y: bottomY + 26),
+                    startRadius: 4, endRadius: maxR * 1.15))
     }
 
-    // MARK: - 螺旋灯串（QQ 音乐式）
-
-    private func drawGarland(_ ctx: inout GraphicsContext, size: CGSize,
-                             t: Double, theme: Theme) {
-        let (cx, topY, bottomY, maxR) = treeGeometry(size)
-        let spin = t * (playing ? 0.55 : 0.22)
-        // 一条绕树螺旋线，只画正面半圈，背面断开，营造缠绕感；
-        // 沿线每隔一段放一颗亮灯珠，呼吸闪烁。
-        var path = Path()
-        var penDown = false
-        let steps = 220
-        for s in 0...steps {
-            let f = Double(s) / Double(steps)
-            let y = topY + 6 + f * (bottomY - topY - 10)
-            let radius = maxR * pow(f, 0.82) * 1.02
-            let theta = f * 22.0 + spin + 0.9
-            let depth = cos(theta)
-            let p = CGPoint(x: cx + sin(theta) * radius, y: y)
-            if depth > -0.15 {
-                if penDown { path.addLine(to: p) } else { path.move(to: p) }
-                penDown = true
-            } else {
-                penDown = false
-            }
-            if s % 11 == 0 && depth > 0.1 {
-                let tw = 0.65 + 0.35 * sin(t * 4.0 + Double(s))
-                let r = 2.0 + depth * 1.6
-                let rect = CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)
-                ctx.fill(Path(ellipseIn: rect.insetBy(dx: -r, dy: -r)),
-                         with: .color(theme.garland.color(0.16 * tw)))
-                ctx.fill(Path(ellipseIn: rect),
-                         with: .color(theme.garland.color(0.95 * tw)))
-            }
-        }
-        ctx.stroke(path, with: .color(theme.garland.color(0.55)),
-                   style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
-    }
-
-    // MARK: - 树下礼物盒（QQ 音乐式）
-
-    private func drawGifts(_ ctx: inout GraphicsContext, size: CGSize,
-                           t: Double, theme: Theme) {
-        let (cx, _, bottomY, maxR) = treeGeometry(size)
-        let baseY = bottomY + 30
-        // 三个盒子：位置/大小/颜色固定，丝带用主题点缀色，轻微呼吸浮动。
-        let boxes: [(dx: Double, w: Double, h: Double, body: RGB)] = [
-            (-maxR * 0.55, 44, 34, RGB(r: 0.85, g: 0.25, b: 0.30)),
-            (maxR * 0.08, 54, 42, theme.primary),
-            (maxR * 0.62, 38, 30, RGB(r: 0.25, g: 0.45, b: 0.90)),
-        ]
-        for (i, box) in boxes.enumerated() {
-            let bob = sin(t * 1.6 + Double(i) * 2.1) * (playing ? 2.0 : 0.8)
-            let rect = CGRect(x: cx + box.dx - box.w / 2,
-                              y: baseY - box.h + bob,
-                              width: box.w, height: box.h)
-            // 盒身
-            ctx.fill(Path(roundedRect: rect, cornerRadius: 4),
-                     with: .color(box.body.color(0.92)))
-            // 盒盖
-            let lid = CGRect(x: rect.minX - 3, y: rect.minY - 7,
-                             width: box.w + 6, height: 10)
-            ctx.fill(Path(roundedRect: lid, cornerRadius: 3),
-                     with: .color(box.body.color(1.0)))
-            // 丝带（竖条 + 盖上横条）
-            let ribbon = theme.garland
-            let vStrip = CGRect(x: rect.midX - 3.5, y: lid.minY,
-                                width: 7, height: rect.maxY - lid.minY)
-            ctx.fill(Path(vStrip), with: .color(ribbon.color(0.95)))
-            // 蝴蝶结：两个小椭圆
-            for side in [-1.0, 1.0] {
-                let bow = CGRect(x: rect.midX + side * 9 - 7,
-                                 y: lid.minY - 8, width: 14, height: 8)
-                ctx.fill(Path(ellipseIn: bow),
-                         with: .color(ribbon.color(0.95)))
-            }
-        }
-    }
-
-    // MARK: - 音符树顶（QQ 音乐式）+ 小星星陪衬
+    // MARK: - 树顶星
 
     private func drawTopper(_ ctx: inout GraphicsContext, size: CGSize,
                             t: Double, theme: Theme) {
         let (cx, topY, _, _) = treeGeometry(size)
-        let gold = RGB(r: 1.0, g: 0.85, b: 0.30)
+        let cy = topY - 16
         let pulse = 0.85 + 0.15 * sin(t * 2.4)
-        let cy = topY - 26
+        let gold = RGB(r: 1.0, g: 0.85, b: 0.35)
 
-        // 光晕
-        let haloR = 34.0 * pulse
-        let halo = CGRect(x: cx - haloR, y: cy - haloR,
-                          width: haloR * 2, height: haloR * 2)
-        ctx.fill(Path(ellipseIn: halo),
+        let haloR = 36.0 * pulse
+        ctx.fill(Path(ellipseIn: CGRect(x: cx - haloR, y: cy - haloR,
+                                        width: haloR * 2,
+                                        height: haloR * 2)),
                  with: .radialGradient(Gradient(colors: [
-                    theme.garland.color(0.35), .clear]),
+                    theme.spark.color(0.38), .clear]),
                     center: CGPoint(x: cx, y: cy),
                     startRadius: 2, endRadius: haloR))
 
-        // 双八分音符：两个符头 + 两根符干 + 一道横梁，整体微摆。
-        let sway = sin(t * 1.8) * (playing ? 3.0 : 1.2)
-        let headY = cy + 12
-        let leftHead = CGPoint(x: cx - 11 + sway, y: headY)
-        let rightHead = CGPoint(x: cx + 13 + sway, y: headY - 4)
-        for head in [leftHead, rightHead] {
-            let rect = CGRect(x: head.x - 7, y: head.y - 5, width: 14, height: 10)
-            ctx.fill(Path(ellipseIn: rect), with: .color(gold.color(pulse)))
+        // 四向光芒，缓慢旋转
+        var rays = Path()
+        for k in 0..<4 {
+            let a = Double(k) * Double.pi / 4 + t * 0.15
+            let r = 20.0 * pulse
+            rays.move(to: CGPoint(x: cx - cos(a) * r, y: cy - sin(a) * r))
+            rays.addLine(to: CGPoint(x: cx + cos(a) * r,
+                                     y: cy + sin(a) * r))
         }
-        var stems = Path()
-        stems.move(to: CGPoint(x: leftHead.x + 6, y: leftHead.y - 2))
-        stems.addLine(to: CGPoint(x: leftHead.x + 6, y: headY - 26))
-        stems.move(to: CGPoint(x: rightHead.x + 6, y: rightHead.y - 2))
-        stems.addLine(to: CGPoint(x: rightHead.x + 6, y: headY - 30))
-        ctx.stroke(stems, with: .color(gold.color(pulse)),
-                   style: StrokeStyle(lineWidth: 3.2, lineCap: .round))
-        var beam = Path()
-        beam.move(to: CGPoint(x: leftHead.x + 4.5, y: headY - 27.5))
-        beam.addLine(to: CGPoint(x: rightHead.x + 7.5, y: headY - 31.5))
-        beam.addLine(to: CGPoint(x: rightHead.x + 7.5, y: headY - 24.5))
-        beam.addLine(to: CGPoint(x: leftHead.x + 4.5, y: headY - 20.5))
-        beam.closeSubpath()
-        ctx.fill(beam, with: .color(gold.color(pulse)))
+        ctx.stroke(rays, with: .color(gold.color(0.5 * pulse)),
+                   style: StrokeStyle(lineWidth: 2, lineCap: .round))
 
-        // 右上小星星陪衬，呼吸缩放。
-        let starC = CGPoint(x: cx + 30 + sway, y: cy - 18)
-        let starR = 7.0 + sin(t * 2.4) * 1.2
+        // 五角星本体，呼吸缩放
+        let starR = 9.0 * pulse
         var star = Path()
         for k in 0..<10 {
             let angle = -Double.pi / 2 + Double(k) * Double.pi / 5
             let rr = k % 2 == 0 ? starR : starR * 0.45
-            let p = CGPoint(x: starC.x + cos(angle) * rr,
-                            y: starC.y + sin(angle) * rr)
+            let p = CGPoint(x: cx + cos(angle) * rr,
+                            y: cy + sin(angle) * rr)
             if k == 0 { star.move(to: p) } else { star.addLine(to: p) }
         }
         star.closeSubpath()
-        ctx.fill(star, with: .color(gold.color(0.9 * pulse)))
+        ctx.fill(star, with: .color(gold.color(pulse)))
     }
 
-    // MARK: - 烟花（网易云式放炮，颜色跟主题）
+    // MARK: - 烟花放炮（树周绽放，带拖尾）
 
-    private func drawFireworks(_ ctx: inout GraphicsContext, size: CGSize,
-                               t: Double, theme: Theme) {
-        // 每 2.8 秒一轮（暂停时 4.5 秒），三处错峰炸开，粒子带重力下坠并淡出。
-        let cycle = playing ? 2.8 : 4.5
+    private func drawFireworks(_ ctx: inout GraphicsContext,
+                               size: CGSize, t: Double, theme: Theme) {
+        let cycle = playing ? 1.4 : 2.6
         let palette: [RGB] = [theme.accent, theme.primary,
-                              theme.garland, theme.secondary]
+                              theme.spark, theme.secondary]
         for burst in 0..<3 {
-            let local = (t / cycle + Double(burst) / 3.0)
-            let phase = local.truncatingRemainder(dividingBy: 1.0)
-            let round = Int(local.rounded(.down))
-            let cx = size.width * (0.18 + 0.64 * rand(burst * 131 + round * 17))
-            let cy = size.height * (0.14 + 0.22 * rand(burst * 197 + round * 29))
-            let base = palette[(burst + round) % palette.count]
+            let local = t / cycle + Double(burst) / 3.0
+            let whole = local.rounded(.down)
+            let phase = local - whole
+            // 轮次只取余后做种子，数值恒小，不溢出。
+            let round = Int(whole.truncatingRemainder(dividingBy: 10_000))
             let age = phase * cycle
-            guard age < 1.6 else { continue }
-            let fade = max(0.0, 1.0 - age / 1.6)
-            for i in 0..<42 {
-                let angle = Double(i) / 42.0 * 2 * Double.pi + rand(i + burst) * 0.15
-                let v = 46.0 + rand(i + 500 + burst) * 58.0
-                let x = cx + cos(angle) * v * age
-                let y = cy + sin(angle) * v * age + 34.0 * age * age
-                let r = 1.6 * fade + 0.4
-                let rect = CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)
-                ctx.fill(Path(ellipseIn: rect),
-                         with: .color(base.color(0.85 * fade)))
+            guard age < 1.25 else { continue }
+            let fade = max(0, 1 - age / 1.25)
+            let bx = size.width * (0.22 + 0.56 * rand(burst * 131 + round * 17))
+            let by = size.height * (0.10 + 0.24 * rand(burst * 197 + round * 29))
+            let base = palette[(burst + round) % palette.count]
+            var trails = Path()
+            var heads = Path()
+            for i in 0..<70 {
+                let angle = Double(i) / 70 * 2 * Double.pi
+                    + rand(i + burst * 7) * 0.15
+                let v = 30 + rand(i + 500 + burst) * 95
+                let drag = 1 - exp(-age * 1.8)   // 空气阻力感
+                let x = bx + cos(angle) * v * drag / 1.8
+                let y = by + (sin(angle) * v - 18) * drag / 1.8
+                    + 27 * age * age              // 重力下坠
+                let tx = x - cos(angle) * v * 0.035 * fade
+                let ty = y - sin(angle) * v * 0.035 * fade
+                trails.move(to: CGPoint(x: tx, y: ty))
+                trails.addLine(to: CGPoint(x: x, y: y))
+                heads.addEllipse(in: CGRect(x: x - 1.3, y: y - 1.3,
+                                            width: 2.6, height: 2.6))
             }
+            ctx.stroke(trails, with: .color(base.color(0.75 * fade)),
+                       style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+            ctx.fill(heads, with: .color(.white.opacity(0.8 * fade)))
         }
+    }
+
+    // MARK: - 飘雪（轻量）
+
+    private func drawSnow(_ ctx: inout GraphicsContext,
+                          size: CGSize, t: Double) {
+        var path = Path()
+        for i in 0..<55 {
+            let speed = 12.0 + rand(i + 1000) * 22.0
+            let x = rand(i + 2000) * size.width
+                + sin(t * 0.7 + rand(i + 3000) * 6.283) * 12
+            let y = (rand(i + 4000) * size.height + t * speed)
+                .truncatingRemainder(dividingBy: size.height + 20) - 10
+            let r = 0.8 + rand(i + 5000) * 1.8
+            path.addEllipse(in: CGRect(x: x - r, y: y - r,
+                                       width: r * 2, height: r * 2))
+        }
+        ctx.fill(path, with: .color(.white.opacity(0.5)))
     }
 }
